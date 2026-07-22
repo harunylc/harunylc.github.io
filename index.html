@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmet Harun Yalçındağ Game Designer</title>
+<meta name="description" content="Ahmet Harun Yalçındağ — Game Designer &amp; Developer based in Istanbul. Digital Game Design graduate with 4 shipped titles across PC and mobile. Open to full-time roles.">
+<meta property="og:title" content="Ahmet Harun Yalçındağ — Game Designer &amp; Developer">
+<meta property="og:description" content="Digital Game Design graduate. 4 shipped titles across PC and mobile. Open to full-time roles in Istanbul, hybrid or remote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harunylc.github.io/">
+<meta name="twitter:card" content="summary">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -190,13 +196,41 @@ nav {
  animation: fadeUp 0.8s ease forwards 0.4s;
 }
 
+/* ── AVAILABILITY PILL ── */
+.avail-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 9px;
+ margin-top: 22px;
+ padding: 7px 16px 7px 13px;
+ border: 1px solid rgba(99,102,241,0.35);
+ background: rgba(99,102,241,0.10);
+ border-radius: 99px;
+ font-size: 0.78rem;
+ font-weight: 500;
+ letter-spacing: 0.03em;
+ color: var(--accent);
+ width: fit-content;
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 0.5s;
+}
+
+.avail-dot {
+ width: 7px; height: 7px;
+ border-radius: 50%;
+ background: #34D399;
+ box-shadow: 0 0 0 3px rgba(52,211,153,0.16);
+ flex-shrink: 0;
+}
+
 .hero-cta {
  margin-top: 36px;
  display: flex;
  gap: 14px;
  align-items: center;
+ flex-wrap: wrap;
  opacity: 0;
- animation: fadeUp 0.8s ease forwards 0.55s;
+ animation: fadeUp 0.8s ease forwards 0.65s;
 }
 
 .btn-primary {
@@ -643,6 +677,7 @@ footer {
  footer { padding: 40px 20px 32px; }
  .footer-inner { flex-direction: column; align-items: flex-start; }
  .footer-links { align-items: flex-start; }
+ .avail-pill { font-size: 0.72rem; }
 }
 </style>
 </head>
@@ -674,9 +709,14 @@ footer {
  </div>
  <h1>AHMET HARUN<br><em>Yalçındağ</em></h1>
  <p class="hero-sub">
-  <span data-lang="en">I design mechanics, write GDDs, and ship games. 4 titles across PC &amp; mobile, currently building a physics-based multiplayer party game. Final year at Istanbul Topkapı University available for summer internship 2026.</span>
-  <span data-lang="tr">Mekanik tasarlıyor, GDD yazıyor ve oyun yayımlıyorum. PC ve mobilde 4 oyun şu an fizik tabanlı çok oyunculu bir party oyunu geliştiriyorum. İstanbul Topkapı Üniversitesi son sınıf öğrencisi, 2026 yaz stajına hazırım.</span>
+  <span data-lang="en">I design mechanics, write GDDs, and ship games. 4 titles across PC &amp; mobile, currently building a physics-based multiplayer party game. Digital Game Design graduate from Istanbul Topkapı University.</span>
+  <span data-lang="tr">Mekanik tasarlıyor, GDD yazıyor ve oyun yayımlıyorum. PC ve mobilde 4 oyun şu an fizik tabanlı çok oyunculu bir party oyunu geliştiriyorum. İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı mezunuyum.</span>
  </p>
+ <div class="avail-pill">
+  <span class="avail-dot"></span>
+  <span data-lang="en">Open to full-time roles · Istanbul / Hybrid / Remote</span>
+  <span data-lang="tr">Tam zamanlı rollere açık · İstanbul / Hibrit / Uzaktan</span>
+ </div>
  <div class="hero-cta">
   <a href="#projects" class="btn-primary">
    <span data-lang="en">View Projects</span>
@@ -687,12 +727,12 @@ footer {
    <span data-lang="tr">İletişime geç →</span>
   </a>
   <div class="cv-download-group">
-   <a href="cv/cv-en.pdf" download class="btn-cv btn-cv-en" id="hero-cv-en">
+   <a href="cv/cv-en.pdf?v=2" download class="btn-cv btn-cv-en" id="hero-cv-en">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     <span data-lang="en">Download CV (EN)</span>
     <span data-lang="tr">CV İndir (EN)</span>
    </a>
-   <a href="cv/cv-tr.pdf" download class="btn-cv btn-cv-tr" id="hero-cv-tr">
+   <a href="cv/cv-tr.pdf?v=2" download class="btn-cv btn-cv-tr" id="hero-cv-tr">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     <span data-lang="en">Download CV (TR)</span>
     <span data-lang="tr">CV İndir (TR)</span>
@@ -719,8 +759,8 @@ footer {
  <div class="about-grid">
   <div class="about-text reveal">
    <p>
-    <span data-lang="en">I'm a <strong>final-year Digital Game Design student</strong> at Istanbul Topkapı University who builds games end to end from mechanic concept and GDD to Unity implementation and mobile release.</span>
-    <span data-lang="tr"><strong>İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı</strong> son sınıf öğrencisiyim. Mekanik konseptinden GDD'ye, Unity geliştirmesinden mobil yayına kadar oyunları baştan sona inşa ediyorum.</span>
+    <span data-lang="en">I'm a <strong>Digital Game Design graduate</strong> of Istanbul Topkapı University who builds games end to end from mechanic concept and GDD to Unity implementation and mobile release.</span>
+    <span data-lang="tr"><strong>İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı</strong> mezunuyum. Mekanik konseptinden GDD'ye, Unity geliştirmesinden mobil yayına kadar oyunları baştan sona inşa ediyorum.</span>
    </p>
    <p>
     <span data-lang="en">My work lives at the intersection of systems thinking and player experience. I've shipped titles solo and as part of cross-functional teams under game jam pressure, and I led the university board game club for three years running structured playtesting sessions that sharpened my eye for what makes a loop feel good.</span>
@@ -814,6 +854,7 @@ footer {
     <span class="skill-tag">Blender</span>
     <span class="skill-tag">Adobe Photoshop</span>
     <span class="skill-tag">Adobe Illustrator</span>
+    <span class="skill-tag">Adobe XD</span>
    </div>
   </div>
   <div class="skill-card reveal">
@@ -823,7 +864,6 @@ footer {
     <span data-lang="tr">Üretim &amp; Araçlar</span>
    </h3>
    <div class="skill-tags">
-    <span class="skill-tag">Adobe XD</span>
     <span class="skill-tag"><span data-lang="en">Mobile Dev</span><span data-lang="tr">Mobil Geliştirme</span></span>
     <span class="skill-tag"><span data-lang="en">Rapid Prototyping</span><span data-lang="tr">Hızlı Prototipleme</span></span>
     <span class="skill-tag"><span data-lang="en">Perf. Optimization</span><span data-lang="tr">Performans Optimizasyonu</span></span>
@@ -1016,11 +1056,11 @@ footer {
    </p>
   </div>
   <div class="cv-download-group">
-   <a href="cv/cv-en.pdf" download class="btn-cv btn-cv-en">
+   <a href="cv/cv-en.pdf?v=2" download class="btn-cv btn-cv-en">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     <span>CV English (EN)</span>
    </a>
-   <a href="cv/cv-tr.pdf" download class="btn-cv btn-cv-tr">
+   <a href="cv/cv-tr.pdf?v=2" download class="btn-cv btn-cv-tr">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     <span>CV Türkçe (TR)</span>
    </a>
@@ -1036,8 +1076,8 @@ footer {
     <span data-lang="tr">Konuşalım.</span>
    </h2>
    <p>
-    <span data-lang="en">Looking for a summer internship where I can contribute from day one. Reach out via email or find me on the platforms below.</span>
-    <span data-lang="tr">İlk günden katkı sağlayabileceğim bir yaz stajı arıyorum. E-posta yoluyla ulaşabilir veya aşağıdaki platformlarda beni bulabilirsiniz.</span>
+    <span data-lang="en">Looking for a full-time role where I can contribute from day one. Reach out via email or find me on the platforms below.</span>
+    <span data-lang="tr">İlk günden katkı sağlayabileceğim tam zamanlı bir rol arıyorum. E-posta yoluyla ulaşabilir veya aşağıdaki platformlarda beni bulabilirsiniz.</span>
    </p>
   </div>
   <div class="footer-links">
@@ -1067,6 +1107,7 @@ footer {
 <script>
 function setLang(lang) {
  document.body.classList.toggle('lang-tr', lang === 'tr');
+ document.documentElement.lang = lang;
  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
  document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
 }
