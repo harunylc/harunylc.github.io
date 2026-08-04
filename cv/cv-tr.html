@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ahmet Harun Yalçındağ - CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CV SOURCE FILE - edit the text below, then re-export to PDF.
+   Export: open in Chrome > Ctrl/Cmd+P > Save as PDF
+           Paper A4 | Margins: None | Background graphics: ON
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --band:    #3730A3;
+  --indigo:  #6366F1;
+  --deep:    #1E1B4B;
+  --ink:     #1F2937;
+  --muted:   #6B7280;
+  --chip-bg: #EEF2FF;
+  --chip-tx: #3730A3;
+  --line:    #E5E7EB;
+  --green:   #F0FDF4;
+  --green-tx:#166534;
+  --amber:   #FFF7ED;
+  --amber-tx:#9A3412;
+}
+
+html, body {
+  font-family: 'Carlito', 'Calibri', sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-size: 8pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ---------- HEADER BAND ---------- */
+.band {
+  background: var(--band);
+  color: #fff;
+  padding: 9.5mm 12mm 8.5mm;
+  overflow: hidden;
+}
+.band .name-block { float: left; }
+.band .contact { float: right; }
+
+.name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 25pt;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 7.4pt;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #C7D2FE;
+  margin-top: 3.5mm;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 4mm;
+  padding: 1.4mm 3.4mm;
+  background: rgba(255,255,255,0.14);
+  border: 0.4pt solid rgba(255,255,255,0.30);
+  border-radius: 20pt;
+  font-size: 7.2pt;
+  color: #EEF2FF;
+}
+.pill .dot {
+  width: 4.5pt; height: 4.5pt;
+  border-radius: 50%;
+  background: #4ADE80;
+  flex-shrink: 0;
+}
+
+.contact {
+  text-align: right;
+  font-size: 7.6pt;
+  line-height: 1.75;
+  color: #E0E7FF;
+  padding-top: 1.5mm;
+  white-space: nowrap;
+}
+.contact a { color: #E0E7FF; text-decoration: none; }
+.contact .strong { color: #fff; font-weight: 600; }
+.contact .social { margin-top: 0.8mm; }
+.contact .social a {
+  display: inline-block;
+  margin-left: 1.6mm;
+  padding: 0.6mm 2.2mm;
+  border: 0.4pt solid rgba(255,255,255,0.35);
+  border-radius: 3pt;
+  font-size: 6.8pt;
+}
+.contact .loc { margin-top: 1.6mm; color: #C7D2FE; font-size: 7.2pt; }
+
+/* ---------- SUMMARY ---------- */
+.summary {
+  padding: 4.6mm 12mm 4mm;
+  font-size: 8.2pt;
+  line-height: 1.55;
+  color: #374151;
+  border-bottom: 0.5pt solid var(--line);
+}
+
+/* ---------- TWO COLUMN BODY ---------- */
+.body {
+  padding: 5mm 12mm 7mm;
+  overflow: hidden;
+}
+.aside { float: left; width: 30%; }
+.main  { float: right; width: 65.5%; }
+
+h2.sec {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 7.6pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--band);
+  padding-bottom: 1.4mm;
+  border-bottom: 1pt solid var(--band);
+  margin-bottom: 3.2mm;
+}
+h2.sec + .subsec { margin-top: 0; }
+
+h3.sub {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 6.6pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.6mm;
+}
+
+.aside .block { margin-bottom: 4.6mm; }
+.subsec { margin-bottom: 2.7mm; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.chip {
+  background: var(--chip-bg);
+  color: var(--chip-tx);
+  font-size: 6.9pt;
+  padding: 0.8mm 2.2mm;
+  border-radius: 2.5pt;
+  white-space: nowrap;
+}
+.chip.g { background: var(--green); color: var(--green-tx); }
+.chip.a { background: var(--amber); color: var(--amber-tx); }
+
+/* education / languages / events */
+.item { margin-bottom: 2.4mm; }
+.item .t { font-weight: 700; font-size: 8pt; color: var(--deep); }
+.item .w { font-size: 7.6pt; color: #4B5563; }
+.item .d { font-size: 7.2pt; color: var(--muted); }
+
+.lang { display: flex; justify-content: space-between; font-size: 7.8pt; margin-bottom: 1.2mm; }
+.lang span:last-child { color: var(--muted); }
+
+.evt { position: relative; padding-left: 3.2mm; font-size: 7.5pt; margin-bottom: 1.5mm; line-height: 1.4; }
+.evt::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 1.35mm;
+  width: 1.4mm; height: 1.4mm;
+  border-radius: 50%;
+  background: var(--indigo);
+}
+
+/* ---------- PROJECTS ---------- */
+.proj { padding-bottom: 2.8mm; margin-bottom: 2.8mm; border-bottom: 0.5pt solid var(--line); }
+.proj:last-child { border-bottom: none; }
+
+.proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.proj-title {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 11.5pt;
+  color: var(--deep);
+  line-height: 1.15;
+}
+.proj-role { font-size: 7.3pt; color: var(--muted); text-align: right; white-space: nowrap; }
+
+.proj .chips { margin: 1.8mm 0 1.8mm; }
+.proj p { font-size: 7.9pt; line-height: 1.5; color: #374151; }
+.proj .link { display: inline-block; margin-top: 1.4mm; font-size: 7.2pt; color: var(--indigo); text-decoration: underline; text-underline-offset: 1.2pt; }
+
+/* ---------- EXPERIENCE ---------- */
+.exp { margin-top: 1mm; }
+.exp-head { display: flex; justify-content: space-between; align-items: baseline; }
+.exp-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 9pt; color: var(--deep); }
+.exp-date { font-size: 7.3pt; color: var(--muted); }
+.exp-where { font-size: 7.6pt; color: var(--indigo); margin: 0.4mm 0 1.6mm; }
+.exp p { font-size: 7.9pt; line-height: 1.5; color: #374151; }
+
+.main .block { margin-bottom: 4.6mm; }
+.main .block:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="name-block">
+    <div class="name">Ahmet<br>Harun<br>Yalçındağ</div>
+    <div class="role">Game Developer</div>
+    <!-- Bu satır özetin son cümlesiyle aynı bilgiyi veriyor; fazla geldiyse birini sil. -->
+    <div class="pill"><span class="dot"></span>Tam zamanlı rollere açık · İstanbul / Hibrit / Uzaktan</div>
+  </div>
+  <div class="contact">
+    <div class="strong"><a href="tel:+905468058289">+90 546 805 82 89</a></div>
+    <div><a href="mailto:hrn.ylc.7007@gmail.com">hrn.ylc.7007@gmail.com</a></div>
+    <div><a href="https://harunylc.github.io">harunylc.github.io</a></div>
+    <div><a href="https://dazaiwon.itch.io">dazaiwon.itch.io</a></div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/ahmet-harun-yal%C3%A7%C4%B1nda%C4%9F-5b822b1b5/">LinkedIn</a>
+      <a href="https://github.com/harunylc">GitHub</a>
+    </div>
+    <div class="loc">İstanbul, Türkiye</div>
+  </div>
+</header>
+
+<p class="summary">
+  İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı (Lisans) mezunuyum. Hem tek başıma hem de farklı
+  disiplinlerden ekiplerle çalışarak PC ve mobilde 3 oyun yayımladım; dördüncüsü şu an geliştirme aşamasında.
+  Unity/C# ile oynanış programlama, mekanik geliştirme, fizik sistemleri, çok oyunculu ağ senkronizasyonu (Netcode)
+  ve mobil performans optimizasyonunda deneyimliyim. Tam zamanlı rollere açığım - İstanbul, hibrit veya uzaktan.
+</p>
+
+<div class="body">
+
+  <aside class="aside">
+
+    <div class="block">
+      <h2 class="sec">Temel Beceriler</h2>
+
+      <div class="subsec">
+        <h3 class="sub">Oynanış &amp; Sistemler</h3>
+        <div class="chips">
+          <span class="chip">Oynanış Programlama</span>
+          <span class="chip">Mekanik Geliştirme</span>
+          <span class="chip">Sistem Mimarisi</span>
+          <span class="chip">Seviye &amp; Dünya Sistemleri</span>
+          <span class="chip">Dengeleme &amp; Test</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h3 class="sub">Motor &amp; Kod</h3>
+        <div class="chips">
+          <span class="chip">Unity</span>
+          <span class="chip">C#</span>
+          <span class="chip">Unreal</span>
+          <span class="chip">Unity Netcode</span>
+          <span class="chip">Java</span>
+          <span class="chip">HTML / CSS</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h3 class="sub">Sanat &amp; 3D</h3>
+        <div class="chips">
+          <span class="chip">Blender</span>
+          <span class="chip">Photoshop</span>
+          <span class="chip">Illustrator</span>
+          <span class="chip">Adobe XD</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h3 class="sub">Üretim</h3>
+        <div class="chips">
+          <span class="chip">Mobil Geliştirme</span>
+          <span class="chip">Performans Optimizasyonu</span>
+          <span class="chip">Hızlı Prototipleme</span>
+          <span class="chip">AI Destekli Pipeline</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Eğitim</h2>
+      <div class="item">
+        <div class="t">Dijital Oyun Tasarımı - Lisans</div>
+        <div class="w">İstanbul Topkapı Üniversitesi</div>
+        <div class="d">2022 – 2026</div>
+      </div>
+      <div class="item">
+        <div class="t">Lise Diploması</div>
+        <div class="w">Karaman TOBB Fen Lisesi</div>
+        <div class="d">2018 – 2022</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Diller</h2>
+      <div class="lang"><span>Türkçe</span><span>Anadil</span></div>
+      <div class="lang"><span>İngilizce</span><span>B1 - Mesleki Okuma</span></div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Etkinlikler &amp; Sektör</h2>
+      <div class="evt">ITU Save The Jam - game jam katılımcısı (Unity)</div>
+      <div class="evt">ITU Ruin The Jam - game jam katılımcısı (Unity)</div>
+      <div class="evt">ZoneTalks 3.0 - indie showcase alanı</div>
+      <div class="evt">GameZone Talks - sektör etkinliği katılımcısı</div>
+      <div class="evt">OGEM Talks - kariyer &amp; sektör paneli</div>
+      <div class="evt">Mobidictum - Career In Games konferansı</div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <div class="block">
+      <h2 class="sec">Projeler</h2>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">BubbleBlitz DM</div>
+          <div class="proj-role">Solo Game Developer · 7 günlük süreç</div>
+        </div>
+        <div class="chips">
+          <span class="chip">Unity</span>
+          <span class="chip g">Mobil / APK</span>
+          <span class="chip a">Casual · Solo</span>
+        </div>
+        <p>Konseptten APK'ya 7 günde tek başıma geliştirdim. Seviye ilerleme sistemlerini ve zorluk dengesini
+        kodladım, müzik çalar özelliğini entegre ettim ve oyunu bağımsız olarak yayımladım. Mobil bir projeyi
+        uçtan uca inşa etme ve yayınlama becerimi kanıtladım.</p>
+        <a class="link" href="https://dazaiwon.itch.io/bubbleblitz-dm">dazaiwon.itch.io/bubbleblitz-dm</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Blattodea</div>
+          <div class="proj-role">Gameplay &amp; Mobile Developer · 4 kişilik ekip</div>
+        </div>
+        <div class="chips">
+          <span class="chip">Unity</span>
+          <span class="chip g">PC + Mobil</span>
+          <span class="chip a">Tıkla ve Oyna · Bulmaca</span>
+        </div>
+        <p>Temel bellek-nesne etkileşim mekaniklerini kodlayarak doğrusal olmayan bir bulmaca sistemi kurdum.
+        Mobil port optimizasyonunu üstlendim, dokunmatik girdi mimarisini çözdüm ve orta segment Android
+        cihazlarda sabit 60 fps elde ettim. 5 bulmaca odasında akış düzenine katkıda bulundum.</p>
+        <a class="link" href="https://furkanbalci.itch.io/blattodea">furkanbalci.itch.io/blattodea</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">After the Last Breath</div>
+          <div class="proj-role">Game Developer · 3 kişilik ekip</div>
+        </div>
+        <div class="chips">
+          <span class="chip">Unity</span>
+          <span class="chip g">PC / Windows</span>
+          <span class="chip a">Anlatı · Atmosferik</span>
+        </div>
+        <p>Çevresel etkileşim sistemlerini ve diyalogsuz anlatı mekaniklerini geliştirdim. C# olay tetikleyicilerini
+        kodladım ve AI destekli asset pipeline'ını (grafik, ses) koordine ederek 3 kişilik ekibin içerik açısından
+        zengin bir deneyim yayımlamasını sağladım.</p>
+        <a class="link" href="https://dazaiwon.itch.io/at-the-last-breath">dazaiwon.itch.io/at-the-last-breath</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Butik Moving</div>
+          <div class="proj-role">Game Developer · aktif geliştirme</div>
+        </div>
+        <div class="chips">
+          <span class="chip">Unity</span>
+          <span class="chip g">Fizik · Çok Oyunculu</span>
+          <span class="chip a">Party · WIP</span>
+        </div>
+        <p>Prosedürel kol animasyonu ve ragdoll tarzı karakter kontrolü içeren, fizik tabanlı çok oyunculu bir
+        party oyunu geliştiriyorum. Kaotik kooperatif mekanikleri desteklemek için özel bir rigidbody hareket
+        sistemi kurdum. Gerçek zamanlı çok oyunculu senkronizasyon için Unity Netcode entegre ettim.</p>
+      </div>
+
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Deneyim</h2>
+      <div class="exp">
+        <div class="exp-head">
+          <div class="exp-title">Masa Oyunları Kulübü - Başkan</div>
+          <div class="exp-date">2022 – 2025</div>
+        </div>
+        <div class="exp-where">İstanbul Topkapı Üniversitesi</div>
+        <p>30'u aşkın üye için haftalık oturumlar düzenledim, 6 kampüs etkinliği organize ettim ve 50'den fazla
+        oyunun yapılandırılmış oyun testini yürüttüm. Temel mekanik döngülerini, dengelemeyi ve oyuncu etkileşim
+        kalıplarını analiz ederek oynanış sistemleri geliştirme sürecime doğrudan katkı sağladım.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmet Harun Yalçındağ — Game Developer</title>
+<meta name="description" content="Ahmet Harun Yalçındağ — Game Developer based in Istanbul. Digital Game Design graduate with 3 shipped titles across PC and mobile and a fourth in development. Open to full-time roles.">
+<meta property="og:title" content="Ahmet Harun Yalçındağ — Game Developer">
+<meta property="og:description" content="Digital Game Design graduate. 3 shipped titles across PC and mobile, plus one in development. Open to full-time roles in Istanbul, hybrid or remote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harunylc.github.io/">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+ --bg:    #0C0C10;
+ --surface:  #13131A;
+ --surface2: #1A1A24;
+ --border:  rgba(255,255,255,0.07);
+ --indigo:  #6366F1;
+ --indigo-glow: rgba(99,102,241,0.18);
+ --indigo-lt: #818CF8;
+ --white:   #F4F4F8;
+ --muted:   #8B8B9E;
+ --accent:  #A5B4FC;
+ --tag-bg:  rgba(99,102,241,0.12);
+ --radius:  10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+ font-family: 'DM Sans', sans-serif;
+ background: var(--bg);
+ color: var(--white);
+ line-height: 1.6;
+ overflow-x: hidden;
+}
+
+/* ── LANG VISIBILITY ── */
+[data-lang="tr"] { display: none; }
+body.lang-tr [data-lang="en"] { display: none; }
+body.lang-tr [data-lang="tr"] { display: revert; }
+
+body::before {
+ content: '';
+ position: fixed;
+ inset: 0;
+ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+ opacity: 0.03;
+ pointer-events: none;
+ z-index: 9999;
+}
+
+.grid-bg {
+ position: fixed;
+ inset: 0;
+ background-image:
+  linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+ background-size: 40px 40px;
+ pointer-events: none;
+ z-index: 0;
+}
+
+nav {
+ position: fixed;
+ top: 0; left: 0; right: 0;
+ z-index: 100;
+ padding: 18px 48px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-bottom: 1px solid var(--border);
+ background: rgba(12,12,16,0.85);
+ backdrop-filter: blur(14px);
+}
+
+.nav-logo {
+ font-family: 'Bebas Neue', sans-serif;
+ font-size: 1.3rem;
+ letter-spacing: 0.08em;
+ color: var(--white);
+ text-decoration: none;
+}
+
+.nav-right {
+ display: flex;
+ align-items: center;
+ gap: 28px;
+}
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+ color: var(--muted);
+ text-decoration: none;
+ font-size: 0.82rem;
+ font-weight: 500;
+ letter-spacing: 0.04em;
+ transition: color .2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ── LANG TOGGLE ── */
+.lang-switch {
+ display: flex;
+ align-items: center;
+ gap: 2px;
+ background: rgba(255,255,255,0.05);
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ padding: 3px;
+}
+
+.lang-switch button {
+ font-family: 'DM Sans', sans-serif;
+ font-size: 0.72rem;
+ font-weight: 600;
+ letter-spacing: 0.08em;
+ padding: 4px 10px;
+ border-radius: 4px;
+ border: none;
+ cursor: pointer;
+ transition: all .18s;
+ background: transparent;
+ color: var(--muted);
+}
+
+.lang-switch button.active {
+ background: var(--indigo);
+ color: white;
+}
+
+.lang-switch button:not(.active):hover {
+ color: var(--white);
+}
+
+.hero {
+ position: relative;
+ z-index: 1;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ padding: 120px 48px 80px;
+ overflow: hidden;
+}
+
+.hero-glow {
+ position: absolute;
+ width: 600px; height: 600px;
+ border-radius: 50%;
+ background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+ top: 50%; left: 50%;
+ transform: translate(-50%, -50%);
+ pointer-events: none;
+}
+
+.hero-label {
+ font-size: 0.72rem;
+ font-weight: 600;
+ letter-spacing: 0.22em;
+ text-transform: uppercase;
+ color: var(--indigo);
+ margin-bottom: 20px;
+ opacity: 0;
+ animation: fadeUp 0.7s ease forwards 0.1s;
+}
+
+.hero h1 {
+ font-family: 'Bebas Neue', sans-serif;
+ font-size: clamp(4rem, 10vw, 9rem);
+ line-height: 0.92;
+ letter-spacing: 0.02em;
+ color: var(--white);
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 0.25s;
+}
+
+.hero h1 em {
+ font-family: 'Instrument Serif', serif;
+ font-style: italic;
+ color: var(--accent);
+}
+
+.hero-sub {
+ margin-top: 28px;
+ max-width: 520px;
+ font-size: 1rem;
+ color: var(--muted);
+ font-weight: 300;
+ line-height: 1.7;
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 0.4s;
+}
+
+/* ── AVAILABILITY PILL ── */
+.avail-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 9px;
+ margin-top: 22px;
+ padding: 7px 16px 7px 13px;
+ border: 1px solid rgba(99,102,241,0.35);
+ background: rgba(99,102,241,0.10);
+ border-radius: 99px;
+ font-size: 0.78rem;
+ font-weight: 500;
+ letter-spacing: 0.03em;
+ color: var(--accent);
+ width: fit-content;
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 0.5s;
+}
+
+.avail-dot {
+ width: 7px; height: 7px;
+ border-radius: 50%;
+ background: #34D399;
+ box-shadow: 0 0 0 3px rgba(52,211,153,0.16);
+ flex-shrink: 0;
+}
+
+.hero-cta {
+ margin-top: 36px;
+ display: flex;
+ gap: 14px;
+ align-items: center;
+ flex-wrap: wrap;
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 0.65s;
+}
+
+.btn-primary {
+ background: var(--indigo);
+ color: var(--white);
+ padding: 11px 26px;
+ border-radius: 6px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ text-decoration: none;
+ letter-spacing: 0.03em;
+ transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(--indigo-lt); transform: translateY(-1px); }
+
+.btn-ghost {
+ color: var(--muted);
+ font-size: 0.84rem;
+ text-decoration: none;
+ font-weight: 500;
+ letter-spacing: 0.03em;
+ transition: color .2s;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+}
+.btn-ghost:hover { color: var(--white); }
+
+/* ── CV DOWNLOAD BUTTONS ── */
+.cv-download-group {
+ display: flex;
+ gap: 12px;
+ align-items: center;
+ flex-wrap: wrap;
+}
+
+.btn-cv {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ padding: 11px 22px;
+ border-radius: 6px;
+ font-size: 0.83rem;
+ font-weight: 600;
+ letter-spacing: 0.04em;
+ text-decoration: none;
+ transition: background .2s, transform .15s, border-color .2s;
+ border: 1px solid var(--border);
+}
+
+.btn-cv-en {
+ background: rgba(99,102,241,0.12);
+ color: var(--indigo-lt);
+ border-color: rgba(99,102,241,0.3);
+}
+.btn-cv-en:hover {
+ background: rgba(99,102,241,0.22);
+ border-color: var(--indigo);
+ transform: translateY(-2px);
+}
+
+.btn-cv-tr {
+ background: rgba(255,255,255,0.04);
+ color: var(--muted);
+ border-color: var(--border);
+}
+.btn-cv-tr:hover {
+ background: rgba(255,255,255,0.08);
+ color: var(--white);
+ border-color: rgba(255,255,255,0.2);
+ transform: translateY(-2px);
+}
+
+.btn-cv svg {
+ width: 15px;
+ height: 15px;
+ flex-shrink: 0;
+}
+
+.cv-flag {
+ font-size: 0.75rem;
+ opacity: 0.75;
+}
+
+/* ── CV SECTION ── */
+.cv-section {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 36px 40px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 32px;
+ transition: border-color .2s;
+}
+.cv-section:hover { border-color: rgba(99,102,241,0.3); }
+
+.cv-section-text h3 {
+ font-family: 'Bebas Neue', sans-serif;
+ font-size: 1.6rem;
+ letter-spacing: 0.05em;
+ color: var(--white);
+ margin-bottom: 6px;
+}
+.cv-section-text p {
+ font-size: 0.88rem;
+ color: var(--muted);
+ font-weight: 300;
+ max-width: 420px;
+ line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+ .cv-section {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 24px;
+ }
+}
+
+.hero-scroll {
+ position: absolute;
+ bottom: 36px; left: 48px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ font-size: 0.72rem;
+ color: var(--muted);
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 0.8s;
+}
+.scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+section {
+ position: relative;
+ z-index: 1;
+ padding: 90px 48px;
+ max-width: 1100px;
+ margin: 0 auto;
+}
+
+.section-header {
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ margin-bottom: 48px;
+}
+
+.section-num {
+ font-family: 'Bebas Neue', sans-serif;
+ font-size: 0.9rem;
+ color: var(--indigo);
+ letter-spacing: 0.1em;
+}
+
+.section-title {
+ font-family: 'Bebas Neue', sans-serif;
+ font-size: 2.2rem;
+ letter-spacing: 0.05em;
+ color: var(--white);
+}
+
+.section-line { flex: 1; height: 1px; background: var(--border); }
+
+.about-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ align-items: start;
+}
+
+.about-text p {
+ font-size: 1rem;
+ color: #C4C4D4;
+ line-height: 1.8;
+ font-weight: 300;
+ margin-bottom: 16px;
+}
+.about-text p strong { color: var(--white); font-weight: 600; }
+
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.stat-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 22px 20px;
+ transition: border-color .2s;
+}
+.stat-card:hover { border-color: rgba(99,102,241,0.35); }
+
+.stat-num {
+ font-family: 'Bebas Neue', sans-serif;
+ font-size: 2.4rem;
+ color: var(--indigo-lt);
+ line-height: 1;
+ margin-bottom: 4px;
+}
+.stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.skill-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 24px;
+ transition: border-color .25s, transform .2s;
+}
+.skill-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-3px); }
+
+.skill-card-icon { font-size: 1.4rem; margin-bottom: 12px; }
+
+.skill-card h3 {
+ font-size: 0.72rem;
+ font-weight: 700;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ color: var(--indigo-lt);
+ margin-bottom: 14px;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.skill-tag {
+ background: var(--tag-bg);
+ color: var(--accent);
+ font-size: 0.73rem;
+ font-weight: 500;
+ padding: 4px 10px;
+ border-radius: 4px;
+}
+
+.projects-list { display: flex; flex-direction: column; gap: 24px; }
+
+.project-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 32px 36px;
+ display: grid;
+ grid-template-columns: 1fr auto;
+ gap: 24px;
+ transition: border-color .25s, transform .2s;
+ text-decoration: none;
+ color: inherit;
+ position: relative;
+}
+.project-card:hover { border-color: rgba(99,102,241,0.45); transform: translateY(-2px); }
+
+.project-card.wip-card { border-color: rgba(251,191,36,0.2); }
+.project-card.wip-card:hover { border-color: rgba(251,191,36,0.45); }
+
+.wip-badge {
+ position: absolute;
+ top: 16px; right: 16px;
+ font-size: 0.62rem;
+ font-weight: 700;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ color: #F59E0B;
+ background: rgba(245,158,11,0.12);
+ padding: 3px 9px;
+ border-radius: 3px;
+ border: 1px solid rgba(245,158,11,0.25);
+}
+
+.project-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+
+.project-card-title {
+ font-family: 'Instrument Serif', serif;
+ font-size: 1.45rem;
+ color: var(--white);
+ font-style: italic;
+}
+
+.project-card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.ptag {
+ font-size: 0.67rem;
+ font-weight: 600;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ padding: 3px 9px;
+ border-radius: 3px;
+}
+.ptag-engine  { background: rgba(99,102,241,0.15); color: #A5B4FC; }
+.ptag-platform { background: rgba(16,185,129,0.12); color: #6EE7B7; }
+.ptag-jam   { background: rgba(168,85,247,0.12); color: #D8B4FE; }
+.ptag-type   { background: rgba(245,158,11,0.12); color: #FCD34D; }
+.ptag-tech   { background: rgba(239,68,68,0.12);  color: #FCA5A5; }
+
+.project-card-desc { font-size: 0.88rem; color: #A0A0B8; line-height: 1.75; font-weight: 300; }
+.project-card-desc strong { color: var(--white); font-weight: 600; }
+.project-card-meta { font-size: 0.72rem; color: var(--muted); margin-top: 14px; font-weight: 500; }
+
+.project-card-right {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-end;
+ justify-content: space-between;
+ min-width: 120px;
+}
+
+.project-card-team { text-align: right; }
+.team-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--indigo-lt); line-height: 1; }
+.team-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.project-arrow {
+ width: 36px; height: 36px;
+ border: 1px solid var(--border);
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ transition: all .2s;
+}
+.project-card:hover .project-arrow { background: var(--indigo); border-color: var(--indigo); color: white; }
+
+.exp-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 28px 32px;
+ display: flex;
+ gap: 24px;
+ align-items: flex-start;
+}
+
+.exp-badge {
+ width: 44px; height: 44px;
+ border-radius: 8px;
+ background: var(--indigo-glow);
+ border: 1px solid rgba(99,102,241,0.3);
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.2rem;
+}
+
+.exp-body h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.exp-where { font-size: 0.78rem; color: var(--indigo-lt); font-weight: 500; margin-bottom: 10px; }
+.exp-desc { font-size: 0.84rem; color: #A0A0B8; line-height: 1.7; font-weight: 300; }
+.exp-desc strong { color: var(--white); font-weight: 600; }
+
+.events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.event-pill {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ padding: 16px 18px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ transition: border-color .2s;
+}
+.event-pill:hover { border-color: rgba(99,102,241,0.35); }
+
+.event-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
+.event-text { font-size: 0.78rem; color: #C0C0D0; font-weight: 400; line-height: 1.4; }
+
+footer {
+ position: relative;
+ z-index: 1;
+ border-top: 1px solid var(--border);
+ padding: 60px 48px 48px;
+ max-width: 1100px;
+ margin: 0 auto;
+}
+
+.footer-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ flex-wrap: wrap;
+ gap: 32px;
+}
+
+.footer-left h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 0.04em; margin-bottom: 8px; }
+.footer-left p { font-size: 0.88rem; color: var(--muted); font-weight: 300; max-width: 360px; line-height: 1.7; }
+
+.footer-links { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+
+.footer-link {
+ color: var(--muted);
+ text-decoration: none;
+ font-size: 0.84rem;
+ font-weight: 500;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ transition: color .2s;
+}
+.footer-link:hover { color: var(--indigo-lt); }
+
+.footer-link span {
+ font-size: 0.7rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--indigo);
+ background: var(--tag-bg);
+ padding: 2px 7px;
+ border-radius: 3px;
+}
+
+.footer-copy {
+ margin-top: 48px;
+ padding-top: 24px;
+ border-top: 1px solid var(--border);
+ font-size: 0.72rem;
+ color: var(--muted);
+ display: flex;
+ justify-content: space-between;
+}
+
+@keyframes fadeUp {
+ from { opacity: 0; transform: translateY(20px); }
+ to  { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+ opacity: 0;
+ transform: translateY(24px);
+ transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+ nav { padding: 16px 20px; }
+ .nav-links { display: none; }
+ .hero { padding: 100px 20px 60px; }
+ section { padding: 60px 20px; }
+ .about-grid, .events-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+ .project-card { grid-template-columns: 1fr; }
+ .project-card-right { flex-direction: row; }
+ footer { padding: 40px 20px 32px; }
+ .footer-inner { flex-direction: column; align-items: flex-start; }
+ .footer-links { align-items: flex-start; }
+ .avail-pill { font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+ <a class="nav-logo" href="#">AHY</a>
+ <div class="nav-right">
+  <ul class="nav-links">
+   <li><a href="#about"><span data-lang="en">About</span><span data-lang="tr">Hakkımda</span></a></li>
+   <li><a href="#projects"><span data-lang="en">Projects</span><span data-lang="tr">Projeler</span></a></li>
+   <li><a href="#experience"><span data-lang="en">Experience</span><span data-lang="tr">Deneyim</span></a></li>
+   <li><a href="#contact"><span data-lang="en">Contact</span><span data-lang="tr">İletişim</span></a></li>
+   <li><a href="#cv"><span data-lang="en">CV</span><span data-lang="tr">CV</span></a></li>
+  </ul>
+  <div class="lang-switch">
+   <button class="active" id="btn-en" onclick="setLang('en')">EN</button>
+   <button id="btn-tr" onclick="setLang('tr')">TR</button>
+  </div>
+ </div>
+</nav>
+
+<div class="hero">
+ <div class="hero-glow"></div>
+ <div class="hero-label">
+  <span data-lang="en">Game Developer · Istanbul</span>
+  <span data-lang="tr">Game Developer · İstanbul</span>
+ </div>
+ <h1>AHMET HARUN<br><em>Yalçındağ</em></h1>
+ <p class="hero-sub">
+  <span data-lang="en">I develop gameplay systems, mechanics, and ship games - 3 titles shipped across PC &amp; mobile, currently building a physics-based multiplayer party game. Digital Game Design graduate from Istanbul Topkapı University.</span>
+  <span data-lang="tr">Oynanış sistemleri ve mekanikler geliştiriyor, oyunlar yayımlıyorum. PC ve mobilde 3 yayımlanmış oyun - şu an fizik tabanlı çok oyunculu bir party oyunu geliştiriyorum. İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı mezunuyum.</span>
+ </p>
+ <div class="avail-pill">
+  <span class="avail-dot"></span>
+  <span data-lang="en">Open to full-time roles · Istanbul / Hybrid / Remote</span>
+  <span data-lang="tr">Tam zamanlı rollere açık · İstanbul / Hibrit / Uzaktan</span>
+ </div>
+ <div class="hero-cta">
+  <a href="#projects" class="btn-primary">
+   <span data-lang="en">View Projects</span>
+   <span data-lang="tr">Projeleri Gör</span>
+  </a>
+  <a href="mailto:hrn.ylc.7007@gmail.com" class="btn-ghost">
+   <span data-lang="en">Get in touch →</span>
+   <span data-lang="tr">İletişime geç →</span>
+  </a>
+  <div class="cv-download-group">
+   <a href="cv/cv-en.pdf?v=2" download class="btn-cv btn-cv-en" id="hero-cv-en">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span data-lang="en">Download CV (EN)</span>
+    <span data-lang="tr">CV İndir (EN)</span>
+   </a>
+   <a href="cv/cv-tr.pdf?v=2" download class="btn-cv btn-cv-tr" id="hero-cv-tr">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span data-lang="en">Download CV (TR)</span>
+    <span data-lang="tr">CV İndir (TR)</span>
+   </a>
+  </div>
+ </div>
+ <div class="hero-scroll">
+  <div class="scroll-line"></div>
+  <span data-lang="en">Scroll</span>
+  <span data-lang="tr">Kaydır</span>
+ </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="section-header reveal">
+  <span class="section-num">01</span>
+  <h2 class="section-title">
+   <span data-lang="en">About</span>
+   <span data-lang="tr">Hakkımda</span>
+  </h2>
+  <div class="section-line"></div>
+ </div>
+ <div class="about-grid">
+  <div class="about-text reveal">
+   <p>
+    <span data-lang="en">I'm a <strong>Digital Game Design graduate</strong> of Istanbul Topkapı University focused on Unity &amp; C# gameplay programming - building games end to end from core physics to mobile deployment.</span>
+    <span data-lang="tr"><strong>İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı</strong> mezunuyum. Unity &amp; C# oynanış programlama üzerine odaklanıyorum - çekirdek fizikten mobil yayına kadar oyunları uçtan uca inşa ediyorum.</span>
+   </p>
+   <p>
+    <span data-lang="en">My work lives at the intersection of game systems engineering and player feel. I've shipped titles solo and in cross-functional team environments under game jam deadlines. As a former board game club president, I led playtesting sessions that honed my focus on mechanic balancing and gameplay responsiveness.</span>
+    <span data-lang="tr">Çalışmalarım oyun sistemleri mühendisliği ile oyuncu hissinin kesişiminde yer alıyor. Hem solo hem de game jam zaman sınırları altında farklı disiplinlerden ekiplerle oyunlar yayımladım. Eski masa oyunları kulübü başkanı olarak, mekanik dengelemesi ve oynanış tepkiselliğine olan odağımı geliştiren oyun testi oturumlarına liderlik ettim.</span>
+   </p>
+   <p>
+    <span data-lang="en">I integrate AI tools as a <strong>production accelerator</strong> - enabling rapid prototyping and smaller teams to punch above their weight in scope and polish.</span>
+    <span data-lang="tr">Yapay zeka araçlarını bir <strong>üretim hızlandırıcı</strong> olarak entegre ediyorum - bu sayede hızlı prototipleme yapıyor ve küçük ekiplerin kapsam ve cilada büyüklerin üzerinde oynamasını sağlıyorum.</span>
+   </p>
+  </div>
+  <div class="about-stats reveal">
+   <div class="stat-card">
+    <div class="stat-num">3</div>
+    <div class="stat-label">
+     <span data-lang="en">Shipped Titles</span>
+     <span data-lang="tr">Yayımlanan Oyun</span>
+    </div>
+   </div>
+   <div class="stat-card">
+    <div class="stat-num">2</div>
+    <div class="stat-label">
+     <span data-lang="en">Game Jams</span>
+     <span data-lang="tr">Game Jam</span>
+    </div>
+   </div>
+   <div class="stat-card">
+    <div class="stat-num">3</div>
+    <div class="stat-label">
+     <span data-lang="en">Years Club President</span>
+     <span data-lang="tr">Yıl Kulüp Başkanı</span>
+    </div>
+   </div>
+   <div class="stat-card">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">
+     <span data-lang="en">Team Projects</span>
+     <span data-lang="tr">Ekip Projesi</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top:0">
+ <div class="section-header reveal">
+  <span class="section-num">02</span>
+  <h2 class="section-title">
+   <span data-lang="en">Skills</span>
+   <span data-lang="tr">Beceriler</span>
+  </h2>
+  <div class="section-line"></div>
+ </div>
+ <div class="skills-grid">
+  <div class="skill-card reveal">
+   <div class="skill-card-icon">🎮</div>
+   <h3>
+    <span data-lang="en">Gameplay &amp; Systems</span>
+    <span data-lang="tr">Oynanış &amp; Sistemler</span>
+   </h3>
+   <div class="skill-tags">
+    <span class="skill-tag"><span data-lang="en">Gameplay Programming</span><span data-lang="tr">Oynanış Programlama</span></span>
+    <span class="skill-tag"><span data-lang="en">Mechanic Implementation</span><span data-lang="tr">Mekanik Geliştirme</span></span>
+    <span class="skill-tag"><span data-lang="en">System Architecture</span><span data-lang="tr">Sistem Mimarisi</span></span>
+    <span class="skill-tag"><span data-lang="en">Level &amp; World Systems</span><span data-lang="tr">Seviye &amp; Dünya Sistemleri</span></span>
+    <span class="skill-tag"><span data-lang="en">Playtesting &amp; Balancing</span><span data-lang="tr">Dengeleme &amp; Test</span></span>
+   </div>
+  </div>
+  <div class="skill-card reveal">
+   <div class="skill-card-icon">⚙️</div>
+   <h3>
+    <span data-lang="en">Engine &amp; Code</span>
+    <span data-lang="tr">Motor &amp; Kod</span>
+   </h3>
+   <div class="skill-tags">
+    <span class="skill-tag">Unity</span>
+    <span class="skill-tag">C#</span>
+    <span class="skill-tag">Java</span>
+    <span class="skill-tag">HTML / CSS</span>
+    <span class="skill-tag"><span data-lang="en">Netcode / Multiplayer</span><span data-lang="tr">Netcode / Çok Oyunculu</span></span>
+   </div>
+  </div>
+  <div class="skill-card reveal">
+   <div class="skill-card-icon">🎨</div>
+   <h3>
+    <span data-lang="en">Art &amp; 3D</span>
+    <span data-lang="tr">Sanat &amp; 3D</span>
+   </h3>
+   <div class="skill-tags">
+    <span class="skill-tag">Blender</span>
+    <span class="skill-tag">Adobe Photoshop</span>
+    <span class="skill-tag">Adobe Illustrator</span>
+    <span class="skill-tag">Adobe XD</span>
+   </div>
+  </div>
+  <div class="skill-card reveal">
+   <div class="skill-card-icon">🚀</div>
+   <h3>
+    <span data-lang="en">Production &amp; Tools</span>
+    <span data-lang="tr">Üretim &amp; Araçlar</span>
+   </h3>
+   <div class="skill-tags">
+    <span class="skill-tag"><span data-lang="en">Mobile Dev</span><span data-lang="tr">Mobil Geliştirme</span></span>
+    <span class="skill-tag"><span data-lang="en">Rapid Prototyping</span><span data-lang="tr">Hızlı Prototipleme</span></span>
+    <span class="skill-tag"><span data-lang="en">Perf. Optimization</span><span data-lang="tr">Performans Optimizasyonu</span></span>
+    <span class="skill-tag"><span data-lang="en">AI-Assisted Pipeline</span><span data-lang="tr">AI Destekli Pipeline</span></span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top:0">
+ <div class="section-header reveal">
+  <span class="section-num">03</span>
+  <h2 class="section-title">
+   <span data-lang="en">Projects</span>
+   <span data-lang="tr">Projeler</span>
+  </h2>
+  <div class="section-line"></div>
+ </div>
+ <div class="projects-list">
+
+  <!-- BubbleBlitz mobile-first, UDO için öne alındı -->
+  <a class="project-card reveal" href="https://dazaiwon.itch.io/bubbleblitz-dm" target="_blank">
+   <div class="project-card-left">
+    <div class="project-card-header"><span class="project-card-title">BubbleBlitz DM</span></div>
+    <div class="project-card-tags">
+     <span class="ptag ptag-engine">Unity</span>
+     <span class="ptag ptag-platform">Mobile / APK</span>
+     <span class="ptag ptag-type"><span data-lang="en">Casual · Solo</span><span data-lang="tr">Casual · Solo</span></span>
+    </div>
+    <p class="project-card-desc">
+     <span data-lang="en"><strong>Sole developer - concept to APK in 7 days.</strong> Implemented level progression systems and difficulty balancing, integrated a music player feature, and shipped the full release independently. Demonstrated ability to build and launch a complete mobile title end-to-end.</span>
+     <span data-lang="tr"><strong>Konseptten APK'ya 7 günde tek başıma geliştirdim.</strong> Seviye ilerleme sistemlerini ve zorluk dengesini kodladım, müzik çalar özelliğini entegre ettim ve oyunu bağımsız olarak yayımladım. Mobil bir projeyi uçtan uca inşa etme ve yayınlama becerimi kanıtladım.</span>
+    </p>
+    <p class="project-card-meta">
+     <span data-lang="en">Role: Solo Game Developer · 7-day dev cycle</span>
+     <span data-lang="tr">Rol: Solo Game Developer · 7 günlük geliştirme süreci</span>
+    </p>
+   </div>
+   <div class="project-card-right">
+    <div class="project-card-team"><div class="team-num">1</div><div class="team-label">Solo</div></div>
+    <div class="project-arrow">↗</div>
+   </div>
+  </a>
+
+  <a class="project-card reveal" href="https://furkanbalci.itch.io/blattodea" target="_blank">
+   <div class="project-card-left">
+    <div class="project-card-header"><span class="project-card-title">Blattodea</span></div>
+    <div class="project-card-tags">
+     <span class="ptag ptag-engine">Unity</span>
+     <span class="ptag ptag-platform">PC + Mobile</span>
+     <span class="ptag ptag-type"><span data-lang="en">Point &amp; Click · Puzzle</span><span data-lang="tr">Tıkla ve Oyna · Bulmaca</span></span>
+    </div>
+    <p class="project-card-desc">
+     <span data-lang="en"><strong>Programmed core memory-object interaction mechanics</strong> - creating a non-linear puzzle system. Led mobile port optimization, resolving touch input handling and achieving <strong>stable 60fps on mid-range Android</strong>. Collaborated on level layout and pacing across 5 puzzle rooms.</span>
+     <span data-lang="tr"><strong>Temel bellek-nesne etkileşim mekaniklerini kodlayarak</strong> doğrusal olmayan bir bulmaca sistemi kurdum. Mobil port optimizasyonunu üstlendim, dokunmatik girdi mimarisini çözdüm ve orta segment Android cihazlarda <strong>sabit 60fps</strong> elde ettim. 5 bulmaca odasında akış düzenine katkıda bulundum.</span>
+    </p>
+    <p class="project-card-meta">
+     <span data-lang="en">Role: Gameplay &amp; Mobile Developer · 4-person team</span>
+     <span data-lang="tr">Rol: Gameplay &amp; Mobile Developer · 4 kişilik ekip</span>
+    </p>
+   </div>
+   <div class="project-card-right">
+    <div class="project-card-team"><div class="team-num">4</div><div class="team-label"><span data-lang="en">Person Team</span><span data-lang="tr">Kişilik Ekip</span></div></div>
+    <div class="project-arrow">↗</div>
+   </div>
+  </a>
+
+  <a class="project-card reveal" href="https://dazaiwon.itch.io/at-the-last-breath" target="_blank">
+   <div class="project-card-left">
+    <div class="project-card-header"><span class="project-card-title">After the Last Breath</span></div>
+    <div class="project-card-tags">
+     <span class="ptag ptag-engine">Unity</span>
+     <span class="ptag ptag-platform">PC / Windows</span>
+     <span class="ptag ptag-type"><span data-lang="en">Narrative · Atmospheric</span><span data-lang="tr">Anlatı · Atmosferik</span></span>
+    </div>
+    <p class="project-card-desc">
+     <span data-lang="en"><strong>Developed environmental interaction systems</strong> revealing backstory without dialogue. Scripted C# event triggers, implemented gameplay mechanics, and coordinated an AI-assisted asset pipeline (graphics, audio), enabling a 3-person team to ship a content-rich experience.</span>
+     <span data-lang="tr"><strong>Çevresel etkileşim sistemlerini ve diyalogsuz anlatı mekaniklerini geliştirdim.</strong> C# olay tetikleyicilerini kodladım ve AI destekli asset pipeline'ını (grafik, ses) koordine ederek 3 kişilik ekibin içerik açısından zengin bir deneyim yayımlamasını sağladım.</span>
+    </p>
+    <p class="project-card-meta">
+     <span data-lang="en">Role: Game Developer · 3-person team</span>
+     <span data-lang="tr">Rol: Game Developer · 3 kişilik ekip</span>
+    </p>
+   </div>
+   <div class="project-card-right">
+    <div class="project-card-team"><div class="team-num">3</div><div class="team-label"><span data-lang="en">Person Team</span><span data-lang="tr">Kişilik Ekip</span></div></div>
+    <div class="project-arrow">↗</div>
+   </div>
+  </a>
+
+  <!-- Butik Moving WIP -->
+  <div class="project-card wip-card reveal">
+   <div class="wip-badge">
+    <span data-lang="en">In Development</span>
+    <span data-lang="tr">Geliştiriliyor</span>
+   </div>
+   <div class="project-card-left">
+    <div class="project-card-header"><span class="project-card-title">Butik Moving</span></div>
+    <div class="project-card-tags">
+     <span class="ptag ptag-engine">Unity</span>
+     <span class="ptag ptag-tech"><span data-lang="en">Procedural Animation</span><span data-lang="tr">Prosedürel Animasyon</span></span>
+     <span class="ptag ptag-tech">Multiplayer</span>
+     <span class="ptag ptag-type"><span data-lang="en">Party Game</span><span data-lang="tr">Party Oyunu</span></span>
+    </div>
+    <p class="project-card-desc">
+     <span data-lang="en"><strong>Developing a physics-based multiplayer party game</strong> with procedural arm animation and ragdoll-style character control. Built a custom rigidbody movement system for chaotic cooperative gameplay. Integrated <strong>Unity Netcode</strong> for real-time multiplayer state synchronization.</span>
+     <span data-lang="tr"><strong>Prosedürel kol animasyonu ve ragdoll tarzı karakter kontrolü içeren, fizik tabanlı çok oyunculu bir party oyunu geliştiriyorum.</strong> Kaotik kooperatif mekanikleri desteklemek için özel bir rigidbody hareket sistemi kurdum. Gerçek zamanlı çok oyunculu senkronizasyon için <strong>Unity Netcode</strong> entegre ettim.</span>
+    </p>
+    <p class="project-card-meta">
+     <span data-lang="en">Role: Game Developer · Active Development</span>
+     <span data-lang="tr">Rol: Game Developer · Aktif Geliştirme</span>
+    </p>
+   </div>
+   <div class="project-card-right">
+    <div class="project-card-team">
+     <div class="team-num">WIP</div>
+     <div class="team-label"><span data-lang="en">Active</span><span data-lang="tr">Aktif</span></div>
+    </div>
+    <div class="project-arrow" style="opacity:0.3"></div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding-top:0">
+ <div class="section-header reveal">
+  <span class="section-num">04</span>
+  <h2 class="section-title">
+   <span data-lang="en">Experience</span>
+   <span data-lang="tr">Deneyim</span>
+  </h2>
+  <div class="section-line"></div>
+ </div>
+ <div class="exp-card reveal" style="margin-bottom:16px">
+  <div class="exp-badge">♟</div>
+  <div class="exp-body">
+   <h3>
+    <span data-lang="en">Board Game Club President</span>
+    <span data-lang="tr">Masa Oyunları Kulübü Başkan</span>
+   </h3>
+   <div class="exp-where">Istanbul Topkapı University · 2022 – 2025</div>
+   <p class="exp-desc">
+    <span data-lang="en">Ran weekly sessions for <strong>30+ members</strong>, organized 6 campus events, and structured playtesting framework for <strong>50+ titles</strong>. Analyzed core mechanic loops, balancing, and player interaction patterns to directly inform gameplay system development.</span>
+    <span data-lang="tr"><strong>30'dan fazla üye</strong> için haftalık oturumlar düzenledim, 6 kampüs etkinliği organize ettim ve <strong>50'den fazla oyunun</strong> yapılandırılmış oyun testini yürüttüm. Temel mekanik döngülerini, dengelemeyi ve oyuncu etkileşim kalıplarını analiz ederek oynanış sistemleri geliştirme sürecime doğrudan katkı sağladım.</span>
+   </p>
+  </div>
+ </div>
+
+ <div class="section-header reveal" style="margin-top:40px">
+  <span class="section-num">05</span>
+  <h2 class="section-title">
+   <span data-lang="en">Events &amp; Industry</span>
+   <span data-lang="tr">Etkinlikler &amp; Sektör</span>
+  </h2>
+  <div class="section-line"></div>
+ </div>
+ <div class="events-grid">
+  <div class="event-pill reveal"><div class="event-dot"></div><div class="event-text">ITU Save The Jam - <span data-lang="en">Game Jam Participant</span><span data-lang="tr">Game Jam Katılımcısı</span></div></div>
+  <div class="event-pill reveal"><div class="event-dot"></div><div class="event-text">ITU Ruin The Jam - <span data-lang="en">Game Jam Participant</span><span data-lang="tr">Game Jam Katılımcısı</span></div></div>
+  <div class="event-pill reveal"><div class="event-dot"></div><div class="event-text">GameZone Talks - <span data-lang="en">Industry Event</span><span data-lang="tr">Sektör Etkinliği</span></div></div>
+  <div class="event-pill reveal"><div class="event-dot"></div><div class="event-text">OGEM Talks - <span data-lang="en">Career &amp; Industry Panel</span><span data-lang="tr">Kariyer &amp; Sektör Paneli</span></div></div>
+  <div class="event-pill reveal"><div class="event-dot"></div><div class="event-text">Mobidictum - <span data-lang="en">Career In Games Conference</span><span data-lang="tr">Career In Games Konferansı</span></div></div>
+  <div class="event-pill reveal"><div class="event-dot"></div><div class="event-text">ZoneTalks 3.0 - <span data-lang="en">Indie Showcase Area</span><span data-lang="tr">Indie Showcase Alanı</span></div></div>
+ </div>
+</section>
+
+<!-- CV DOWNLOAD SECTION -->
+<section id="cv">
+ <div class="section-header reveal">
+  <span class="section-num">06</span>
+  <h2 class="section-title">
+   <span data-lang="en">Resume</span>
+   <span data-lang="tr">Özgeçmiş</span>
+  </h2>
+  <div class="section-line"></div>
+ </div>
+ <div class="cv-section reveal">
+  <div class="cv-section-text">
+   <h3>
+    <span data-lang="en">Download My CV</span>
+    <span data-lang="tr">CV'mi İndir</span>
+   </h3>
+   <p>
+    <span data-lang="en">Available in English and Turkish. Up to date with all projects, skills, and experience.</span>
+    <span data-lang="tr">İngilizce ve Türkçe olarak mevcut. Tüm projeler, beceriler ve deneyimlerle güncel.</span>
+   </p>
+  </div>
+  <div class="cv-download-group">
+   <a href="cv/cv-en.pdf?v=2" download class="btn-cv btn-cv-en">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>CV English (EN)</span>
+   </a>
+   <a href="cv/cv-tr.pdf?v=2" download class="btn-cv btn-cv-tr">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>CV Türkçe (TR)</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<footer id="contact">
+ <div class="footer-inner">
+  <div class="footer-left">
+   <h2>
+    <span data-lang="en">Let's Talk.</span>
+    <span data-lang="tr">Konuşalım.</span>
+   </h2>
+   <p>
+    <span data-lang="en">Looking for a full-time role where I can contribute from day one. Reach out via email or find me on the platforms below.</span>
+    <span data-lang="tr">İlk günden katkı sağlayabileceğim tam zamanlı bir rol arıyorum. E-posta yoluyla ulaşabilir veya aşağıdaki platformlarda beni bulabilirsiniz.</span>
+   </p>
+  </div>
+  <div class="footer-links">
+   <a href="mailto:hrn.ylc.7007@gmail.com" class="footer-link">
+    <span>Email</span> hrn.ylc.7007@gmail.com
+   </a>
+   <a href="https://dazaiwon.itch.io" class="footer-link" target="_blank">
+    <span>itch.io</span> dazaiwon.itch.io
+   </a>
+   <a href="https://www.linkedin.com/in/ahmet-harun-yalçındağ-5b822b1b5/" class="footer-link" target="_blank">
+    <span>LinkedIn</span> Ahmet Harun Yalçındağ
+   </a>
+   <a href="https://github.com/harunylc" class="footer-link" target="_blank">
+    <span>GitHub</span> github.com/harunylc
+   </a>
+  </div>
+ </div>
+ <div class="footer-copy">
+  <span>© 2026 Ahmet Harun Yalçındağ</span>
+  <span>
+   <span data-lang="en">Game Developer · Istanbul</span>
+   <span data-lang="tr">Game Developer · İstanbul</span>
+  </span>
+ </div>
+</footer>
+
+<script>
+function setLang(lang) {
+ document.body.classList.toggle('lang-tr', lang === 'tr');
+ document.documentElement.lang = lang;
+ document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+ document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+}
+
+const observer = new IntersectionObserver((entries) => {
+ entries.forEach((entry, i) => {
+  if (entry.isIntersecting) {
+   entry.target.style.transitionDelay = `${(i % 4) * 0.08}s`;
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
