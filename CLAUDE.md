@@ -8,9 +8,15 @@ GitHub Pages kişisel site + CV.
 - `cv/cv-en.pdf`, `cv/cv-tr.pdf` — HTML'den üretilen çıktılar. Elle düzenlenmez.
 
 ## CV güncelleme akışı
-1. `cv/cv-XX.html` içindeki metni düzenle. TR ve EN'i senkron tut.
-2. Chrome'da aç → Ctrl/Cmd+P → A4, Kenar boşluğu: Yok, Arka plan grafikleri: AÇIK → PDF kaydet.
-3. `index.html` içindeki `cv/cv-en.pdf?v=N` ve `cv/cv-tr.pdf?v=N` bağlantılarında N'yi artır (cache bust).
+CV kaynağı `cv/cv-en.html` ve `cv/cv-tr.html` olarak kalıyor. Dosyaların içinde gömülü bir
+düzenleme modu var (üstteki araç çubuğu); yapıştırmalar otomatik düz metne çevrilir.
+
+1. `cv/cv-XX.html` dosyasını tarayıcıda aç → "Düzenle"yi aç → metinleri doğrudan sayfada düzenle.
+   TR ve EN'i senkron tut.
+2. "Kaydet" → indirilen `cv-XX.html` dosyasını `cv/` içindeki aynı adlı dosyanın üzerine yaz.
+3. Ctrl/Cmd+P → A4, Kenar boşluğu: Yok, Arka plan grafikleri: AÇIK → PDF olarak `cv/` içine kaydet.
+   (Araç çubuğu ve düzenleme öğeleri print'te otomatik gizlenir; çıktı tasarımla birebir aynıdır.)
+4. `index.html` içindeki `cv/cv-en.pdf?v=N` ve `cv/cv-tr.pdf?v=N` bağlantılarında N'yi artır (cache bust).
 
 ## Kurallar
 - Dosya kopyası oluşturma. Aynı içeriğin iki yerde durması geçmişte karışıklık yarattı.
