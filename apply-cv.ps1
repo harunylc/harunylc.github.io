@@ -20,9 +20,10 @@ $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
 $applied = @()
 
 foreach ($lang in 'en', 'tr') {
-  $cand = Get-ChildItem -Path $DownloadsDir -Filter "cv-$lang*.html" -File -ErrorAction SilentlyContinue |
+  $cand = Get-ChildItem -Path $DownloadsDir -File -ErrorAction SilentlyContinue |
+          Where-Object { $_.Name -match "^cv-$lang.*\.(html|txt)$" } |
           Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  if (-not $cand) { Write-Host "[$lang] Indirilenler'de cv-$lang*.html bulunamadi, atlandi."; continue }
+  if (-not $cand) { Write-Host "[$lang] Indirilenler'de cv-$lang*.html (veya .txt) bulunamadi, atlandi."; continue }
 
   $content = [IO.File]::ReadAllText($cand.FullName)
   if ($content.IndexOf('<header class="band">') -lt 0 -or $content.IndexOf('SAVE_NAME') -lt 0) {
