@@ -47,12 +47,18 @@ def build_html(cv, lang, env):
 
 def check_overflow(html):
     """A4'e sigmayan icerik sessizce kirpilir (.body overflow:hidden).
-    En alttaki metin kutusunun konumunu olcup uyarir.
+    Kirpilma layout asamasinda olur: A4 sayfada olcum yapilirsa tasan metin
+    kutulari hic uretilmez ve tasma gorunmez (12 projede bile en derin metin
+    283mm'de doyuyordu). Bu yuzden olcum ayri bir geciste, cok uzun sayfa +
+    overflow:visible ile yapilir; icerik tam serilir ve en alttaki metnin
+    konumu A4 siniriyla karsilastirilir. Uretilen PDF'e bu stiller yazilmaz.
     NOT: WeasyPrint ic birimi CSS pixel (96dpi), punto degil."""
     from weasyprint import HTML
 
     limit_mm = 292.0  # A4 297mm - alt pay
-    page = HTML(string=html).render().pages[0]._page_box
+    measure_css = "<style>@page{size:210mm 1000mm}.body{overflow:visible}</style>"
+    measured = html.replace("</head>", measure_css + "</head>")
+    page = HTML(string=measured).render().pages[0]._page_box
     deepest = [0.0]
 
     def walk(box):

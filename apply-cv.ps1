@@ -1,85 +1,54 @@
-﻿# ============================================================
-# apply-cv.ps1 — CV Editör artifact'inden indirilen cv-en.html /
-# cv-tr.html dosyalarını repoya uygular:
-#   1. İndirilenler'deki en yeni cv-XX*.html dosyasını bulur, doğrular
-#   2. cv\cv-XX.html üzerine kopyalar
-#   3. PDF dışa aktarımı için Chrome'u açar (Ctrl+P, A4,
-#      kenar boşluğu yok, arka plan grafikleri açık)
-#   4. index.html'deki cv/cv-XX.pdf?v=N sürümünü artırır
-#   5. git commit + push
+# ============================================================
+# apply-cv.ps1 — src/cv.json'daki değişiklikleri yayınlar:
+#   1. python src/build.py  (cv/*.html + cv/*.pdf + index.html; tek kaynak: src/cv.json)
+#   2. git commit + push
+#
+# Eski akış (CV Editör artifact'inden indirilen HTML'leri kopyalama +
+# Chrome ile elle PDF alma) kaldırıldı: cv/*.html artık üretilen dosya,
+# elle uygulanan kopya bir sonraki build'de ezilir. Metin sadece
+# src/cv.json'da değişir.
+#
 # Kullanım: apply-cv.bat'a çift tıkla (veya: powershell -File apply-cv.ps1)
-# Anahtarlar: -NoPdf (Chrome/PDF adımını atla), -NoGit (commit/push atla)
+# Anahtarlar: -NoPdf (PDF üretme, hızlı önizleme), -NoGit (commit/push atla)
 # ============================================================
 param(
-  [string]$DownloadsDir = (Join-Path $env:USERPROFILE 'Downloads'),
   [switch]$NoPdf,
   [switch]$NoGit
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
-$applied = @()
 
-foreach ($lang in 'en', 'tr') {
-  $cand = Get-ChildItem -Path $DownloadsDir -File -ErrorAction SilentlyContinue |
-          Where-Object { $_.Name -match "^cv-$lang.*\.(html|txt)$" } |
-          Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  if (-not $cand) { Write-Host "[$lang] Indirilenler'de cv-$lang*.html (veya .txt) bulunamadi, atlandi."; continue }
-
-  $content = [IO.File]::ReadAllText($cand.FullName)
-  if ($content.IndexOf('<header class="band">') -lt 0 -or $content.IndexOf('SAVE_NAME') -lt 0) {
-    Write-Host "[$lang] $($cand.Name) bir CV kaynak dosyasina benzemiyor, atlandi."
-    continue
-  }
-
-  $target = Join-Path $repo "cv\cv-$lang.html"
-  if ((Get-FileHash $cand.FullName).Hash -eq (Get-FileHash $target).Hash) {
-    Write-Host "[$lang] $($cand.Name) mevcut dosyayla ayni, atlandi."
-    continue
-  }
-
-  Write-Host "[$lang] $($cand.Name) ($($cand.LastWriteTime.ToString('dd.MM.yyyy HH:mm'))) -> cv\cv-$lang.html"
-  $ok = Read-Host '  Uygulansin mi? (E/h)'
-  if ($ok -and $ok.Trim().ToLower().StartsWith('h')) { continue }
-
-  Copy-Item $cand.FullName $target -Force
-  Rename-Item $cand.FullName ("applied-" + $cand.Name) -Force
-  $applied += $lang
+# WeasyPrint, GTK3 DLL'lerini bu değişkenle bulur (bkz. CLAUDE.md)
+$gtkBin = 'C:\Program Files\GTK3-Runtime Win64\bin'
+if (-not $env:WEASYPRINT_DLL_DIRECTORIES -and (Test-Path $gtkBin)) {
+  $env:WEASYPRINT_DLL_DIRECTORIES = $gtkBin
 }
 
-if (-not $applied) { Write-Host 'Uygulanacak degisiklik yok.'; exit 0 }
-
-if (-not $NoPdf) {
-  $chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
-              "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
-              "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe") |
-            Where-Object { Test-Path $_ } | Select-Object -First 1
-  foreach ($lang in $applied) {
-    $page = "file:///$(($repo -replace '\\','/'))/cv/cv-$lang.html"
-    Write-Host "[$lang] Chrome aciliyor: Ctrl+P -> A4, kenar boslugu Yok, arka plan grafikleri ACIK -> 'cv\cv-$lang.pdf' uzerine kaydet."
-    if ($chrome) { Start-Process $chrome $page } else { Start-Process $page }
-  }
-  Read-Host "PDF'leri kaydettikten sonra devam icin Enter'a bas" | Out-Null
+# python bul — WindowsApps'teki store stub'ı gerçek kurulum değildir, atla
+$python = (Get-Command python -ErrorAction SilentlyContinue).Source
+if (-not $python -or $python -like '*WindowsApps*') {
+  $python = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python312\python.exe'
+}
+if (-not (Test-Path $python)) {
+  Write-Host 'python bulunamadi. Python kurup tekrar dene.'
+  exit 1
 }
 
-$idx = Join-Path $repo 'index.html'
-$html = [IO.File]::ReadAllText($idx)
-foreach ($lang in $applied) {
-  $rx = [regex]"cv/cv-$lang\.pdf\?v=(\d+)"
-  $m = $rx.Match($html)
-  if ($m.Success) {
-    $n = [int]$m.Groups[1].Value + 1
-    $html = $rx.Replace($html, "cv/cv-$lang.pdf?v=$n")
-    Write-Host "[$lang] index.html: ?v=$($m.Groups[1].Value) -> ?v=$n"
-  }
+$buildArgs = @((Join-Path $repo 'src\build.py'))
+if ($NoPdf) { $buildArgs += '--no-pdf' }
+& $python @buildArgs
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'Build basarisiz (tasma uyarisina bak) - commit yapilmadi.'
+  exit 1
 }
-[IO.File]::WriteAllText($idx, $html, (New-Object Text.UTF8Encoding $false))
 
 if (-not $NoGit) {
   Push-Location $repo
   try {
-    foreach ($lang in $applied) { git add "cv/cv-$lang.html" "cv/cv-$lang.pdf" }
-    git add index.html
-    git commit -m "Update CV content ($($applied -join ', '))"
+    git add src/cv.json cv/cv-en.html cv/cv-tr.html cv/cv-en.pdf cv/cv-tr.pdf index.html
+    $staged = git diff --cached --name-only
+    if (-not $staged) { Write-Host 'Degisiklik yok, commit atlandi.'; exit 0 }
+    git commit -m 'Update CV (build from cv.json)'
     git push
     Write-Host 'Commit ve push tamamlandi.'
   } finally { Pop-Location }

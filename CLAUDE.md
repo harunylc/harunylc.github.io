@@ -21,6 +21,18 @@ python src/build.py --no-pdf # hızlı önizleme
 Metin sadece `src/cv.json`'da değişir. Eskiden `cv/cv-en.html` ve `cv/cv-tr.html`
 ayrı ayrı elle düzenleniyordu; TR ve EN sürekli birbirinden ayrışıyordu.
 
+`apply-cv.ps1` (veya `apply-cv.bat`) tam yayın sarmalayıcısı: build.py'ı çalıştırır,
+sonra commit + push eder. Eski "İndirilenler'den HTML kopyala + Chrome'la elle PDF al"
+akışı 2026-08'de kaldırıldı; elle kopyalanan cv/*.html bir sonraki build'de ezilirdi.
+
+Windows notları (2026-08 kurulumu):
+- `python` PATH'te değil; gerçek kurulum `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`
+  (PATH'teki `python` Windows Store stub'ı, "Python bulunamadı" der).
+- WeasyPrint GTK3 ister: `tschoonj.GTKForWindows` (winget) kuruldu ve kullanıcı düzeyinde
+  `WEASYPRINT_DLL_DIRECTORIES=C:\Program Files\GTK3-Runtime Win64\bin` ayarlandı.
+  apply-cv.ps1 bu değişken yoksa kendisi ayarlar. GtkD.GtkPlusRuntime KULLANMA —
+  Pango'su eski, `pango_context_set_round_glyph_positions` sembolü yok.
+
 ## Neden bu yapı (2026-08 kararı)
 
 Eski akışta aynı içerik 4 yerde elle tutuluyordu: EN CV, TR CV, site EN, site TR.
@@ -46,34 +58,47 @@ Kurulum sırasında Etkinlikler bölümü ve Other Work satırı bu şekilde kay
 
 Sınır aşılırsa uyarır ve exit 1 verir.
 
-**Bu koruma henüz gerçek bir taşmada doğrulanmadı.** Metin 3-4 katına çıkarıldığında
-sınır aşılmadı, çünkü uzayan metin sağ kolonda kalıyor ve sol kolon daha kısa.
-Bir projeyi kopyalayıp 5-6 projeye çıkararak tetiklendiğini doğrula.
+Korumanın ilk sürümü A4 sayfada ölçüm yapıyordu ve **delikti**: kırpılma layout
+aşamasında olduğu için taşan metin kutuları hiç üretilmiyor, en derin metin 12 projede
+bile 283mm'de doyuyordu — uyarı asla tetiklenmiyordu. 2026-08'de düzeltildi: ölçüm artık
+ayrı bir geçişte, 1000mm'lik sayfa + `overflow:visible` ile yapılıyor (üretilen PDF'e bu
+stiller yazılmaz). Gerçek taşmayla doğrulandı: ilk proje kopyalanıp 5 projeye çıkınca
+296mm ölçülüp uyarı veriyor; mevcut içerik 265mm (EN) / 269mm (TR) ile geçiyor.
 
-## ⚠️ index.html enjeksiyonu — HİÇ ÇALIŞTIRILMADI
+## index.html enjeksiyonu
 
-`build.py` şu işaretçileri arar:
+`build.py` şu işaretçileri arar ve aralarını cv.json'dan doldurur:
 
 ```html
 <!-- BUILD:projects -->   ... <!-- /BUILD:projects -->
 <!-- BUILD:experience --> ... <!-- /BUILD:experience -->
 ```
 
-İşaretçiler index.html'de **henüz yok**, bu yüzden bu kod yolu hiç çalışmadı.
-İşaretçi yoksa build uyarı verip atlar, siteye zarar vermez.
+İşaretçiler 2026-08'de yerleştirildi ve enjeksiyon çalışıyor: projeler
+`.projects-list` içinde, deneyim `.exp-list` içinde. Üretilen markup'ın istediği
+`ptag-status` ve `exp-row*` / `exp-list` CSS'leri index.html'e eklendi.
+Eski elle yazılmış proje kartları ve tekil `exp-card` bloğu üretilen içerikle
+değiştirildi (içerikleri cv.json'da yaşıyor). İşaretçi yoksa build uyarı verip
+atlar, siteye zarar vermez.
 
-Yerleştirirken: üretilen kart markup'ı `ptag-status` sınıfı kullanıyor,
-index.html'in CSS'inde karşılığı yok, eklenmesi gerekiyor.
+⚠️ **Sadece Projeler ve Deneyim otomatik senkronlanır.** Hero, About, Skills,
+Etkinlikler ve `<meta>`/OG açıklamaları elle yazılmıştır — cv.json'da özet, beceri
+veya oyun durumu değişince bu bölümleri elle güncelle. 2026-08'de bu bölümler
+cv.json'la hizalandı (mobil odak, kapalı test durumu, UDO stajı); "shipped/3
+yayımlanmış oyun" iddiaları kaldırıldı çünkü içerik kuralı gereği kapalı test
+"yayınlandı" değildir.
 
 ## Kalan işler
 
-- [ ] `index.html`'e BUILD işaretçilerini yerleştir + `ptag-status` CSS'i ekle
-- [ ] `apply-cv.ps1`'deki elle Chrome adımını `python src/build.py` ile değiştir
-- [ ] Taşma korumasını gerçek taşmayla test et
-- [ ] Oyunlar çıkınca `cv.json` → `status`: `closed_testing` → `released`
+- [x] `index.html`'e BUILD işaretçilerini yerleştir + `ptag-status` CSS'i ekle (2026-08)
+- [x] `apply-cv.ps1`'deki elle Chrome adımını `python src/build.py` ile değiştir (2026-08)
+- [x] Taşma korumasını gerçek taşmayla test et — delik çıktı, düzeltildi (2026-08)
+- [x] WeasyPrint GTK3 sorunu — GTK3 runtime kuruldu, lokal build çalışıyor (2026-08)
+- [x] Sitenin elle yazılan bölümlerini (hero/about/skills/meta) cv.json'la uyumla (2026-08)
+- [ ] Oyunlar çıkınca `cv.json` → `status`: `closed_testing` → `released` **+ sitenin
+      elle yazılan bölümlerindeki "kapalı test" ifadelerini de güncelle**
 - [ ] CrosswordBattle'a Firebase + GameAnalytics; **canlıda çalıştıktan sonra** CV'ye ekle
 - [ ] Kelime veritabanının kaynağını/lisansını kontrol et (ticari yayın öncesi)
-- [ ] WeasyPrint Windows'ta GTK3 istiyor; zorlanırsan build'i GitHub Actions'a taşı
 
 ## İçerik kuralları
 

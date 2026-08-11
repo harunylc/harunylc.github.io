@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmet Harun Yalçındağ — Game Developer</title>
-<meta name="description" content="Ahmet Harun Yalçındağ — Game Developer based in Istanbul. Digital Game Design graduate with 3 shipped titles across PC and mobile and a fourth in development. Open to full-time roles.">
+<meta name="description" content="Ahmet Harun Yalçındağ — Game Developer based in Istanbul, focused on mobile development in Unity/C#. Three titles in closed testing on Google Play — including a solo-built online multiplayer word game — plus a Steam-ready PC title. Open to full-time roles.">
 <meta property="og:title" content="Ahmet Harun Yalçındağ — Game Developer">
-<meta property="og:description" content="Digital Game Design graduate. 3 shipped titles across PC and mobile, plus one in development. Open to full-time roles in Istanbul, hybrid or remote.">
+<meta property="og:description" content="Unity/C# mobile-focused game developer. Three titles in closed testing on Google Play plus a Steam-ready PC title. Open to full-time roles in Istanbul, hybrid or remote.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harunylc.github.io/">
 <meta name="twitter:card" content="summary">
@@ -525,6 +525,7 @@ section {
 .ptag-jam   { background: rgba(168,85,247,0.12); color: #D8B4FE; }
 .ptag-type   { background: rgba(245,158,11,0.12); color: #FCD34D; }
 .ptag-tech   { background: rgba(239,68,68,0.12);  color: #FCA5A5; }
+.ptag-status  { background: rgba(34,211,238,0.10); color: #67E8F9; }
 
 .project-card-desc { font-size: 0.88rem; color: #A0A0B8; line-height: 1.75; font-weight: 300; }
 .project-card-desc strong { color: var(--white); font-weight: 600; }
@@ -581,6 +582,21 @@ section {
 .exp-where { font-size: 0.78rem; color: var(--indigo-lt); font-weight: 500; margin-bottom: 10px; }
 .exp-desc { font-size: 0.84rem; color: #A0A0B8; line-height: 1.7; font-weight: 300; }
 .exp-desc strong { color: var(--white); font-weight: 600; }
+
+.exp-list { display: flex; flex-direction: column; gap: 16px; }
+.exp-row {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 22px 32px;
+ transition: border-color .2s;
+}
+.exp-row:hover { border-color: rgba(99,102,241,0.3); }
+.exp-row-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.exp-row-role { font-size: 1rem; font-weight: 600; color: var(--white); }
+.exp-row-org { font-size: 0.78rem; color: var(--indigo-lt); font-weight: 500; }
+.exp-row-date { font-size: 0.72rem; color: var(--muted); margin-left: auto; }
+.exp-row p { font-size: 0.84rem; color: #A0A0B8; line-height: 1.7; font-weight: 300; }
 
 .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
@@ -709,8 +725,8 @@ footer {
  </div>
  <h1>AHMET HARUN<br><em>Yalçındağ</em></h1>
  <p class="hero-sub">
-  <span data-lang="en">I develop gameplay systems, mechanics, and ship games - 3 titles shipped across PC &amp; mobile, currently building a physics-based multiplayer party game. Digital Game Design graduate from Istanbul Topkapı University.</span>
-  <span data-lang="tr">Oynanış sistemleri ve mekanikler geliştiriyor, oyunlar yayımlıyorum. PC ve mobilde 3 yayımlanmış oyun - şu an fizik tabanlı çok oyunculu bir party oyunu geliştiriyorum. İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı mezunuyum.</span>
+  <span data-lang="en">I build mobile-focused games in Unity/C#. Three titles in closed testing on Google Play - including a solo-built online multiplayer word game - plus a Steam-ready PC title. Currently a Mobile Game Developer intern at UDO.</span>
+  <span data-lang="tr">Unity/C# ile mobil odaklı oyunlar geliştiriyorum. Google Play'de kapalı testte üç oyunum - biri tek başıma geliştirdiğim çevrimiçi çok oyunculu kelime oyunu - ve Steam'de yayına hazır bir PC oyunum var. Şu an UDO'da Mobil Oyun Geliştirici stajyeriyim.</span>
  </p>
  <div class="avail-pill">
   <span class="avail-dot"></span>
@@ -759,12 +775,12 @@ footer {
  <div class="about-grid">
   <div class="about-text reveal">
    <p>
-    <span data-lang="en">I'm a <strong>Digital Game Design graduate</strong> of Istanbul Topkapı University focused on Unity &amp; C# gameplay programming - building games end to end from core physics to mobile deployment.</span>
-    <span data-lang="tr"><strong>İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı</strong> mezunuyum. Unity &amp; C# oynanış programlama üzerine odaklanıyorum - çekirdek fizikten mobil yayına kadar oyunları uçtan uca inşa ediyorum.</span>
+    <span data-lang="en">I'm a <strong>Digital Game Design graduate</strong> of Istanbul Topkapı University focused on mobile development in Unity &amp; C# - building games end to end, from core gameplay systems to the Google Play release pipeline.</span>
+    <span data-lang="tr"><strong>İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı</strong> mezunuyum. Unity &amp; C# ile mobil geliştirmeye odaklanıyorum - çekirdek oynanış sistemlerinden Google Play yayın sürecine kadar oyunları uçtan uca inşa ediyorum.</span>
    </p>
    <p>
-    <span data-lang="en">My work lives at the intersection of game systems engineering and player feel. I've shipped titles solo and in cross-functional team environments under game jam deadlines. As a former board game club president, I led playtesting sessions that honed my focus on mechanic balancing and gameplay responsiveness.</span>
-    <span data-lang="tr">Çalışmalarım oyun sistemleri mühendisliği ile oyuncu hissinin kesişiminde yer alıyor. Hem solo hem de game jam zaman sınırları altında farklı disiplinlerden ekiplerle oyunlar yayımladım. Eski masa oyunları kulübü başkanı olarak, mekanik dengelemesi ve oynanış tepkiselliğine olan odağımı geliştiren oyun testi oturumlarına liderlik ettim.</span>
+    <span data-lang="en">My work lives at the intersection of game systems engineering and player feel. I've taken titles from prototype to the store pipeline - solo and in cross-functional teams, from game jam builds to closed testing on Google Play. As a former board game club president, I led playtesting sessions that honed my focus on mechanic balancing and gameplay responsiveness.</span>
+    <span data-lang="tr">Çalışmalarım oyun sistemleri mühendisliği ile oyuncu hissinin kesişiminde yer alıyor. Oyunları prototipten mağaza sürecine taşıdım - hem solo hem farklı disiplinlerden ekiplerle, game jam yapımlarından Google Play'de kapalı teste kadar. Eski masa oyunları kulübü başkanı olarak, mekanik dengelemesi ve oynanış tepkiselliğine olan odağımı geliştiren oyun testi oturumlarına liderlik ettim.</span>
    </p>
    <p>
     <span data-lang="en">I integrate AI tools as a <strong>production accelerator</strong> - enabling rapid prototyping and smaller teams to punch above their weight in scope and polish.</span>
@@ -775,8 +791,8 @@ footer {
    <div class="stat-card">
     <div class="stat-num">3</div>
     <div class="stat-label">
-     <span data-lang="en">Shipped Titles</span>
-     <span data-lang="tr">Yayımlanan Oyun</span>
+     <span data-lang="en">Titles in Closed Testing</span>
+     <span data-lang="tr">Kapalı Testte Oyun</span>
     </div>
    </div>
    <div class="stat-card">
@@ -816,6 +832,19 @@ footer {
  </div>
  <div class="skills-grid">
   <div class="skill-card reveal">
+   <div class="skill-card-icon">📱</div>
+   <h3>
+    <span data-lang="en">Mobile</span>
+    <span data-lang="tr">Mobil</span>
+   </h3>
+   <div class="skill-tags">
+    <span class="skill-tag"><span data-lang="en">Unity Mobile</span><span data-lang="tr">Unity Mobil</span></span>
+    <span class="skill-tag">Google Play Console</span>
+    <span class="skill-tag"><span data-lang="en">Mobile Optimization</span><span data-lang="tr">Mobil Optimizasyon</span></span>
+    <span class="skill-tag">AdMob</span>
+   </div>
+  </div>
+  <div class="skill-card reveal">
    <div class="skill-card-icon">🎮</div>
    <h3>
     <span data-lang="en">Gameplay &amp; Systems</span>
@@ -823,10 +852,9 @@ footer {
    </h3>
    <div class="skill-tags">
     <span class="skill-tag"><span data-lang="en">Gameplay Programming</span><span data-lang="tr">Oynanış Programlama</span></span>
-    <span class="skill-tag"><span data-lang="en">Mechanic Implementation</span><span data-lang="tr">Mekanik Geliştirme</span></span>
-    <span class="skill-tag"><span data-lang="en">System Architecture</span><span data-lang="tr">Sistem Mimarisi</span></span>
-    <span class="skill-tag"><span data-lang="en">Level &amp; World Systems</span><span data-lang="tr">Seviye &amp; Dünya Sistemleri</span></span>
-    <span class="skill-tag"><span data-lang="en">Playtesting &amp; Balancing</span><span data-lang="tr">Dengeleme &amp; Test</span></span>
+    <span class="skill-tag"><span data-lang="en">Multiplayer</span><span data-lang="tr">Çok Oyunculu</span></span>
+    <span class="skill-tag"><span data-lang="en">Physics</span><span data-lang="tr">Fizik</span></span>
+    <span class="skill-tag"><span data-lang="en">Prototyping</span><span data-lang="tr">Prototipleme</span></span>
    </div>
   </div>
   <div class="skill-card reveal">
@@ -838,35 +866,34 @@ footer {
    <div class="skill-tags">
     <span class="skill-tag">Unity</span>
     <span class="skill-tag">C#</span>
+    <span class="skill-tag">Netcode + Relay</span>
+    <span class="skill-tag">Unreal</span>
     <span class="skill-tag">Java</span>
-    <span class="skill-tag">HTML / CSS</span>
-    <span class="skill-tag"><span data-lang="en">Netcode / Multiplayer</span><span data-lang="tr">Netcode / Çok Oyunculu</span></span>
    </div>
   </div>
   <div class="skill-card reveal">
    <div class="skill-card-icon">🎨</div>
    <h3>
-    <span data-lang="en">Art &amp; 3D</span>
-    <span data-lang="tr">Sanat &amp; 3D</span>
+    <span data-lang="en">Art &amp; Tools</span>
+    <span data-lang="tr">Sanat &amp; Araçlar</span>
    </h3>
    <div class="skill-tags">
     <span class="skill-tag">Blender</span>
     <span class="skill-tag">Adobe Photoshop</span>
     <span class="skill-tag">Adobe Illustrator</span>
-    <span class="skill-tag">Adobe XD</span>
    </div>
   </div>
-  <div class="skill-card reveal">
-   <div class="skill-card-icon">🚀</div>
+  <div class="skill-card reveal" style="grid-column:1/-1">
+   <div class="skill-card-icon">💡</div>
    <h3>
-    <span data-lang="en">Production &amp; Tools</span>
-    <span data-lang="tr">Üretim &amp; Araçlar</span>
+    <span data-lang="en">Design Thinking</span>
+    <span data-lang="tr">Tasarım Yaklaşımı</span>
    </h3>
    <div class="skill-tags">
-    <span class="skill-tag"><span data-lang="en">Mobile Dev</span><span data-lang="tr">Mobil Geliştirme</span></span>
-    <span class="skill-tag"><span data-lang="en">Rapid Prototyping</span><span data-lang="tr">Hızlı Prototipleme</span></span>
-    <span class="skill-tag"><span data-lang="en">Perf. Optimization</span><span data-lang="tr">Performans Optimizasyonu</span></span>
-    <span class="skill-tag"><span data-lang="en">AI-Assisted Pipeline</span><span data-lang="tr">AI Destekli Pipeline</span></span>
+    <span class="skill-tag"><span data-lang="en">Mechanic Design</span><span data-lang="tr">Mekanik Tasarımı</span></span>
+    <span class="skill-tag"><span data-lang="en">GDD Writing</span><span data-lang="tr">GDD Yazımı</span></span>
+    <span class="skill-tag"><span data-lang="en">Level Design</span><span data-lang="tr">Seviye Tasarımı</span></span>
+    <span class="skill-tag"><span data-lang="en">Playtesting</span><span data-lang="tr">Oyun Testi</span></span>
    </div>
   </div>
  </div>
@@ -883,109 +910,91 @@ footer {
   <div class="section-line"></div>
  </div>
  <div class="projects-list">
-
-  <!-- BubbleBlitz mobile-first, UDO için öne alındı -->
-  <a class="project-card reveal" href="https://dazaiwon.itch.io/bubbleblitz-dm" target="_blank">
+  <!-- BUILD:projects -->
+  <a class="project-card reveal" href="#projects" target="_blank">
    <div class="project-card-left">
-    <div class="project-card-header"><span class="project-card-title">BubbleBlitz DM</span></div>
+    <div class="project-card-header"><span class="project-card-title">CrosswordBattle</span></div>
     <div class="project-card-tags">
-     <span class="ptag ptag-engine">Unity</span>
-     <span class="ptag ptag-platform">Mobile / APK</span>
-     <span class="ptag ptag-type"><span data-lang="en">Casual · Solo</span><span data-lang="tr">Casual · Solo</span></span>
+     <span class="ptag ptag-engine"><span data-lang="en">Unity</span><span data-lang="tr">Unity</span></span>
+     <span class="ptag ptag-platform"><span data-lang="en">Online Multiplayer</span><span data-lang="tr">Çevrimiçi Çok Oyunculu</span></span>
+     <span class="ptag ptag-type"><span data-lang="en">Word Puzzle · Solo</span><span data-lang="tr">Kelime Bulmaca · Solo</span></span>
+     <span class="ptag ptag-status"><span data-lang="en">Google Play · Closed Testing</span><span data-lang="tr">Google Play · Kapalı Test</span></span>
     </div>
     <p class="project-card-desc">
-     <span data-lang="en"><strong>Sole developer - concept to APK in 7 days.</strong> Implemented level progression systems and difficulty balancing, integrated a music player feature, and shipped the full release independently. Demonstrated ability to build and launch a complete mobile title end-to-end.</span>
-     <span data-lang="tr"><strong>Konseptten APK'ya 7 günde tek başıma geliştirdim.</strong> Seviye ilerleme sistemlerini ve zorluk dengesini kodladım, müzik çalar özelliğini entegre ettim ve oyunu bağımsız olarak yayımladım. Mobil bir projeyi uçtan uca inşa etme ve yayınlama becerimi kanıtladım.</span>
+     <span data-lang="en">Solo-built real-time online multiplayer word game. Match infrastructure on Unity Netcode + Relay covering matchmaking, state synchronization and disconnect handling. Bilingual 10,000+ word database (1-8 letters) driven by a weighted selection algorithm. AdMob integrated.</span>
+     <span data-lang="tr">Tek başıma geliştirdiğim gerçek zamanlı çevrimiçi çok oyunculu kelime oyunu. Unity Netcode + Relay ile eşleştirme, durum senkronizasyonu ve bağlantı kopması yönetimini kapsayan maç altyapısı. Ağırlıklı seçim algoritmasıyla çalışan 10.000+ kelimelik iki dilli veritabanı (1-8 harf). AdMob entegre.</span>
     </p>
     <p class="project-card-meta">
-     <span data-lang="en">Role: Solo Game Developer · 7-day dev cycle</span>
-     <span data-lang="tr">Rol: Solo Game Developer · 7 günlük geliştirme süreci</span>
+     <span data-lang="en">Role: Solo Developer</span>
+     <span data-lang="tr">Rol: Solo Geliştirici</span>
     </p>
    </div>
-   <div class="project-card-right">
-    <div class="project-card-team"><div class="team-num">1</div><div class="team-label">Solo</div></div>
-    <div class="project-arrow">↗</div>
+   <div class="project-card-right"><div class="project-arrow">↗</div></div>
+  </a>
+
+  <a class="project-card reveal" href="#projects" target="_blank">
+   <div class="project-card-left">
+    <div class="project-card-header"><span class="project-card-title">Carry On Together</span></div>
+    <div class="project-card-tags">
+     <span class="ptag ptag-engine"><span data-lang="en">Unity</span><span data-lang="tr">Unity</span></span>
+     <span class="ptag ptag-platform"><span data-lang="en">PC / Steam</span><span data-lang="tr">PC / Steam</span></span>
+     <span class="ptag ptag-type"><span data-lang="en">Physics · Party</span><span data-lang="tr">Fizik · Party</span></span>
+     <span class="ptag ptag-status"><span data-lang="en">Steam · Launch Ready</span><span data-lang="tr">Steam · Yayına Hazır</span></span>
+    </div>
+    <p class="project-card-desc">
+     <span data-lang="en">Physics-based co-op party game. Custom rigidbody movement system with procedural arm animation and ragdoll character control, synchronized over Unity Netcode. Store page complete, launch pending.</span>
+     <span data-lang="tr">Fizik tabanlı kooperatif party oyunu. Prosedürel kol animasyonu ve ragdoll karakter kontrolü içeren özel rigidbody hareket sistemi, Unity Netcode ile senkronize. Mağaza sayfası hazır, çıkış bekleniyor.</span>
+    </p>
+    <p class="project-card-meta">
+     <span data-lang="en">Role: Lead Developer · team project</span>
+     <span data-lang="tr">Rol: Baş Geliştirici · ekip projesi</span>
+    </p>
    </div>
+   <div class="project-card-right"><div class="project-arrow">↗</div></div>
   </a>
 
   <a class="project-card reveal" href="https://furkanbalci.itch.io/blattodea" target="_blank">
    <div class="project-card-left">
     <div class="project-card-header"><span class="project-card-title">Blattodea</span></div>
     <div class="project-card-tags">
-     <span class="ptag ptag-engine">Unity</span>
-     <span class="ptag ptag-platform">PC + Mobile</span>
-     <span class="ptag ptag-type"><span data-lang="en">Point &amp; Click · Puzzle</span><span data-lang="tr">Tıkla ve Oyna · Bulmaca</span></span>
+     <span class="ptag ptag-engine"><span data-lang="en">Unity</span><span data-lang="tr">Unity</span></span>
+     <span class="ptag ptag-platform"><span data-lang="en">PC + Mobile</span><span data-lang="tr">PC + Mobil</span></span>
+     <span class="ptag ptag-type"><span data-lang="en">Point & Click · Puzzle</span><span data-lang="tr">Tıkla ve Oyna · Bulmaca</span></span>
+     <span class="ptag ptag-status"><span data-lang="en">Google Play · Closed Testing</span><span data-lang="tr">Google Play · Kapalı Test</span></span>
     </div>
     <p class="project-card-desc">
-     <span data-lang="en"><strong>Programmed core memory-object interaction mechanics</strong> - creating a non-linear puzzle system. Led mobile port optimization, resolving touch input handling and achieving <strong>stable 60fps on mid-range Android</strong>. Collaborated on level layout and pacing across 5 puzzle rooms.</span>
-     <span data-lang="tr"><strong>Temel bellek-nesne etkileşim mekaniklerini kodlayarak</strong> doğrusal olmayan bir bulmaca sistemi kurdum. Mobil port optimizasyonunu üstlendim, dokunmatik girdi mimarisini çözdüm ve orta segment Android cihazlarda <strong>sabit 60fps</strong> elde ettim. 5 bulmaca odasında akış düzenine katkıda bulundum.</span>
+     <span data-lang="en">Programmed the core memory-object interaction mechanics behind a non-linear puzzle system. Led the mobile port - resolved touch input conflicts and hit stable 60fps on mid-range Android.</span>
+     <span data-lang="tr">Doğrusal olmayan bulmaca sisteminin temelindeki bellek-nesne etkileşim mekaniklerini kodladım. Mobil portu yürüttüm - dokunmatik girdi çakışmalarını çözdüm ve orta segment Android'de sabit 60 fps elde ettim.</span>
     </p>
     <p class="project-card-meta">
-     <span data-lang="en">Role: Gameplay &amp; Mobile Developer · 4-person team</span>
-     <span data-lang="tr">Rol: Gameplay &amp; Mobile Developer · 4 kişilik ekip</span>
+     <span data-lang="en">Role: Gameplay & Mobile Developer · 4-person team</span>
+     <span data-lang="tr">Rol: Oynanış & Mobil Geliştirici · 4 kişilik ekip</span>
     </p>
    </div>
-   <div class="project-card-right">
-    <div class="project-card-team"><div class="team-num">4</div><div class="team-label"><span data-lang="en">Person Team</span><span data-lang="tr">Kişilik Ekip</span></div></div>
-    <div class="project-arrow">↗</div>
-   </div>
+   <div class="project-card-right"><div class="project-arrow">↗</div></div>
   </a>
 
-  <a class="project-card reveal" href="https://dazaiwon.itch.io/at-the-last-breath" target="_blank">
+  <a class="project-card reveal" href="#projects" target="_blank">
    <div class="project-card-left">
-    <div class="project-card-header"><span class="project-card-title">After the Last Breath</span></div>
+    <div class="project-card-header"><span class="project-card-title">LazCar</span></div>
     <div class="project-card-tags">
-     <span class="ptag ptag-engine">Unity</span>
-     <span class="ptag ptag-platform">PC / Windows</span>
-     <span class="ptag ptag-type"><span data-lang="en">Narrative · Atmospheric</span><span data-lang="tr">Anlatı · Atmosferik</span></span>
+     <span class="ptag ptag-engine"><span data-lang="en">Unity</span><span data-lang="tr">Unity</span></span>
+     <span class="ptag ptag-platform"><span data-lang="en">Mobile</span><span data-lang="tr">Mobil</span></span>
+     <span class="ptag ptag-type"><span data-lang="en">Arcade Racing</span><span data-lang="tr">Arcade Yarış</span></span>
+     <span class="ptag ptag-status"><span data-lang="en">Google Play · Closed Testing</span><span data-lang="tr">Google Play · Kapalı Test</span></span>
     </div>
     <p class="project-card-desc">
-     <span data-lang="en"><strong>Developed environmental interaction systems</strong> revealing backstory without dialogue. Scripted C# event triggers, implemented gameplay mechanics, and coordinated an AI-assisted asset pipeline (graphics, audio), enabling a 3-person team to ship a content-rich experience.</span>
-     <span data-lang="tr"><strong>Çevresel etkileşim sistemlerini ve diyalogsuz anlatı mekaniklerini geliştirdim.</strong> C# olay tetikleyicilerini kodladım ve AI destekli asset pipeline'ını (grafik, ses) koordine ederek 3 kişilik ekibin içerik açısından zengin bir deneyim yayımlamasını sağladım.</span>
+     <span data-lang="en">Mobile arcade racing - tuned vehicle physics, drift and collision response for a kart-racer game feel on touch controls.</span>
+     <span data-lang="tr">Mobil arcade yarış - dokunmatik kontrollerde kart yarışı hissi için araç fiziği, drift ve çarpışma tepkisi dengelemesi.</span>
     </p>
     <p class="project-card-meta">
-     <span data-lang="en">Role: Game Developer · 3-person team</span>
-     <span data-lang="tr">Rol: Game Developer · 3 kişilik ekip</span>
+     <span data-lang="en">Role: Gameplay Developer · team project</span>
+     <span data-lang="tr">Rol: Oynanış Geliştirici · ekip projesi</span>
     </p>
    </div>
-   <div class="project-card-right">
-    <div class="project-card-team"><div class="team-num">3</div><div class="team-label"><span data-lang="en">Person Team</span><span data-lang="tr">Kişilik Ekip</span></div></div>
-    <div class="project-arrow">↗</div>
-   </div>
+   <div class="project-card-right"><div class="project-arrow">↗</div></div>
   </a>
-
-  <!-- Butik Moving WIP -->
-  <div class="project-card wip-card reveal">
-   <div class="wip-badge">
-    <span data-lang="en">In Development</span>
-    <span data-lang="tr">Geliştiriliyor</span>
-   </div>
-   <div class="project-card-left">
-    <div class="project-card-header"><span class="project-card-title">Butik Moving</span></div>
-    <div class="project-card-tags">
-     <span class="ptag ptag-engine">Unity</span>
-     <span class="ptag ptag-tech"><span data-lang="en">Procedural Animation</span><span data-lang="tr">Prosedürel Animasyon</span></span>
-     <span class="ptag ptag-tech">Multiplayer</span>
-     <span class="ptag ptag-type"><span data-lang="en">Party Game</span><span data-lang="tr">Party Oyunu</span></span>
-    </div>
-    <p class="project-card-desc">
-     <span data-lang="en"><strong>Developing a physics-based multiplayer party game</strong> with procedural arm animation and ragdoll-style character control. Built a custom rigidbody movement system for chaotic cooperative gameplay. Integrated <strong>Unity Netcode</strong> for real-time multiplayer state synchronization.</span>
-     <span data-lang="tr"><strong>Prosedürel kol animasyonu ve ragdoll tarzı karakter kontrolü içeren, fizik tabanlı çok oyunculu bir party oyunu geliştiriyorum.</strong> Kaotik kooperatif mekanikleri desteklemek için özel bir rigidbody hareket sistemi kurdum. Gerçek zamanlı çok oyunculu senkronizasyon için <strong>Unity Netcode</strong> entegre ettim.</span>
-    </p>
-    <p class="project-card-meta">
-     <span data-lang="en">Role: Game Developer · Active Development</span>
-     <span data-lang="tr">Rol: Game Developer · Aktif Geliştirme</span>
-    </p>
-   </div>
-   <div class="project-card-right">
-    <div class="project-card-team">
-     <div class="team-num">WIP</div>
-     <div class="team-label"><span data-lang="en">Active</span><span data-lang="tr">Aktif</span></div>
-    </div>
-    <div class="project-arrow" style="opacity:0.3"></div>
-   </div>
-  </div>
-
+ <!-- /BUILD:projects -->
  </div>
 </section>
 
@@ -999,19 +1008,44 @@ footer {
   </h2>
   <div class="section-line"></div>
  </div>
- <div class="exp-card reveal" style="margin-bottom:16px">
-  <div class="exp-badge">♟</div>
-  <div class="exp-body">
-   <h3>
-    <span data-lang="en">Board Game Club President</span>
-    <span data-lang="tr">Masa Oyunları Kulübü Başkan</span>
-   </h3>
-   <div class="exp-where">Istanbul Topkapı University · 2022 – 2025</div>
-   <p class="exp-desc">
-    <span data-lang="en">Ran weekly sessions for <strong>30+ members</strong>, organized 6 campus events, and structured playtesting framework for <strong>50+ titles</strong>. Analyzed core mechanic loops, balancing, and player interaction patterns to directly inform gameplay system development.</span>
-    <span data-lang="tr"><strong>30'dan fazla üye</strong> için haftalık oturumlar düzenledim, 6 kampüs etkinliği organize ettim ve <strong>50'den fazla oyunun</strong> yapılandırılmış oyun testini yürüttüm. Temel mekanik döngülerini, dengelemeyi ve oyuncu etkileşim kalıplarını analiz ederek oynanış sistemleri geliştirme sürecime doğrudan katkı sağladım.</span>
-   </p>
+ <div class="exp-list">
+  <!-- BUILD:experience -->
+  <div class="exp-row reveal">
+   <div class="exp-row-head">
+    <span class="exp-row-role"><span data-lang="en">Game Developer Intern</span><span data-lang="tr">Oyun Geliştirici Stajyeri</span></span>
+    <span class="exp-row-org">UDO</span>
+    <span class="exp-row-date"><span data-lang="en">Aug 2026 – Present</span><span data-lang="tr">Ağu 2026 – Devam</span></span>
+   </div>
+   <p><span data-lang="en">Mobile game development in Unity/C# with the in-house team.</span><span data-lang="tr">Şirket içi ekiple Unity/C# ile mobil oyun geliştirme.</span></p>
   </div>
+
+  <div class="exp-row reveal">
+   <div class="exp-row-head">
+    <span class="exp-row-role"><span data-lang="en">Game Developer Intern</span><span data-lang="tr">Oyun Geliştirici Stajyeri</span></span>
+    <span class="exp-row-org">HiFive Games</span>
+    <span class="exp-row-date"><span data-lang="en">Jul – Aug 2026</span><span data-lang="tr">Tem – Ağu 2026</span></span>
+   </div>
+   <p><span data-lang="en">Prototyped an unannounced PC title - implemented gameplay systems and iterated on core mechanics in a short prototyping cycle.</span><span data-lang="tr">Duyurulmamış bir PC oyununu prototipledim - oynanış sistemlerini kodladım ve kısa bir döngüde temel mekanikler üzerinde iterasyon yaptım.</span></p>
+  </div>
+
+  <div class="exp-row reveal">
+   <div class="exp-row-head">
+    <span class="exp-row-role"><span data-lang="en">Localization Intern</span><span data-lang="tr">Lokalizasyon Stajyeri</span></span>
+    <span class="exp-row-org">Locpick</span>
+    <span class="exp-row-date"><span data-lang="en">Aug 2026 – Present</span><span data-lang="tr">Ağu 2026 – Devam</span></span>
+   </div>
+   <p><span data-lang="en">Localization of mobile game ad creatives and in-game content, EN to TR.</span><span data-lang="tr">Mobil oyun reklam kreatifleri ve oyun içi içeriklerin EN-TR lokalizasyonu.</span></p>
+  </div>
+
+  <div class="exp-row reveal">
+   <div class="exp-row-head">
+    <span class="exp-row-role"><span data-lang="en">Board Game Club - President</span><span data-lang="tr">Masa Oyunları Kulübü - Başkan</span></span>
+    <span class="exp-row-org">Istanbul Topkapı University</span>
+    <span class="exp-row-date"><span data-lang="en">2022 – 2025</span><span data-lang="tr">2022 – 2025</span></span>
+   </div>
+   <p><span data-lang="en">Ran weekly sessions for 30+ members and facilitated structured playtesting of 50+ titles.</span><span data-lang="tr">30'u aşkın üye için haftalık oturumlar yürüttüm ve 50'den fazla oyunun yapılandırılmış testini yönettim.</span></p>
+  </div>
+ <!-- /BUILD:experience -->
  </div>
 
  <div class="section-header reveal" style="margin-top:40px">
