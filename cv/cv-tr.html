@@ -5,6 +5,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Lora:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
 /* ============================================================
+   OTOMATIK URETILDI - BU DOSYAYI ELLE DUZENLEME.
+   Kaynak: src/cv.json  ->  python src/build.py
+   ============================================================ */
+
+/* ============================================================
    CV SOURCE FILE - edit the text below, then re-export to PDF.
    Export: open in Chrome > Ctrl/Cmd+P > Save as PDF
            Paper A4 | Margins: None | Background graphics: ON
@@ -209,87 +214,49 @@ h3.sub {
 
 .main .block { margin-bottom: 4.6mm; }
 .main .block:last-child { margin-bottom: 0; }
-</style>
-<style>
-/* ============================================================
-   CV EDITOR — screen-only UI. Entirely hidden in print, so the
-   exported PDF is pixel-identical to the original design.
-   ============================================================ */
-@media screen {
-  body { margin-top: 34px; }
-  #cv-toolbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    display: flex; align-items: center; gap: 6px;
-    height: 34px; padding: 0 12px;
-    background: #111827; color: #E5E7EB;
-    font-family: 'Poppins', sans-serif; font-size: 11px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-  }
-  #cv-toolbar button {
-    font: inherit; line-height: 1;
-    padding: 5px 12px; border-radius: 4px;
-    border: 1px solid #4B5563; background: #1F2937; color: #E5E7EB;
-    cursor: pointer;
-  }
-  #cv-toolbar button:hover { background: #374151; }
-  #cv-toolbar #cved-toggle.on { background: #6366F1; border-color: #818CF8; color: #fff; }
-  #cv-toolbar .cved-hint { margin-left: auto; color: #9CA3AF; font-size: 10px; }
 
-  body.cved-editing [contenteditable="true"]:hover { background: rgba(99,102,241,0.12); }
-  body.cved-editing [contenteditable="true"]:focus {
-    outline: 1px dashed #6366F1; outline-offset: 1px;
-    background: rgba(99,102,241,0.07);
-  }
-  body.cved-editing .band [contenteditable="true"]:hover,
-  body.cved-editing .band [contenteditable="true"]:focus {
-    background: rgba(255,255,255,0.16); outline-color: rgba(255,255,255,0.7);
-  }
+/* --- deneyim blogu --- */
+.exp { margin-bottom: 2.3mm; }
+.exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+.exp-role { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 8.6pt; color: var(--deep); }
+.exp-org { font-weight: 600; color: var(--indigo); }
+.exp-date { font-size: 7.2pt; color: var(--muted); white-space: nowrap; }
+.exp p { margin-top: 0.8mm; }
+.exp-tag { display: inline-block; margin-left: 1.6mm; padding: 0.2mm 1.6mm; background: var(--chip-bg); color: var(--chip-tx); border-radius: 2pt; font-size: 6.6pt; font-weight: 600; }
+.status { display: inline-block; padding: 0.3mm 1.8mm; border-radius: 2pt; font-size: 6.8pt; font-weight: 600; background: var(--green); color: var(--green-tx); margin-left: 1.6mm; }
+.status.pending { background: var(--amber); color: var(--amber-tx); }
+.other { margin-top: 1.2mm; font-size: 7.4pt; color: var(--muted); line-height: 1.5; }
+.other b { color: var(--deep); font-family: 'Poppins', sans-serif; font-size: 7.6pt; }
+/* --- tek sayfaya sigdirma (build tarafindan ayarlanir) --- */
+.band { padding: 6mm 12mm 5.5mm; }
+.name { font-size: 23pt; line-height: 1.04; }
+.role { margin-top: 2.6mm; font-size: 7pt; }
+.pill { margin-top: 3mm; font-size: 6.9pt; }
+.contact { font-size: 7.3pt; line-height: 1.62; }
+.aside .block { margin-bottom: 3.4mm; }
+html, body { font-size: 8.1pt; }
+.subsec { margin-bottom: 1.9mm; }
+.item { margin-bottom: 1.4mm; }
+h2.sec { margin-bottom: 2.6mm; padding-bottom: 1.2mm; }
+.summary { padding: 3.8mm 12mm 3.4mm; font-size: 8.1pt; line-height: 1.5; }
+.body { padding: 3.2mm 12mm 5mm; }
+.block { margin-bottom: 3.4mm; }
+.subsec { margin-bottom: 1.6mm; }
+.proj { margin-bottom: 2.3mm; }
+.proj p, .exp p { font-size: 8.0pt; line-height: 1.48; margin-top: 0.9mm; }
+.aside { width: 31%; }
+.main { width: 64.5%; }
+.proj p { margin-top: 0.9mm; }
 
-  body.cved-editing .proj, body.cved-editing .exp { position: relative; }
-  .cved-del {
-    position: absolute; top: -2px; right: -16px;
-    width: 14px; height: 14px; line-height: 12px;
-    border: 1px solid #FCA5A5; border-radius: 50%;
-    background: #FEF2F2; color: #B91C1C;
-    font-size: 10px; text-align: center; padding: 0;
-    cursor: pointer; font-family: sans-serif;
-  }
-  .cved-del:hover { background: #B91C1C; color: #fff; }
-  .cved-del-inline {
-    position: static; display: inline-block; margin-left: 3px;
-    vertical-align: middle; width: 11px; height: 11px;
-    line-height: 9px; font-size: 8px;
-  }
-  .cved-add {
-    display: inline-block; margin-top: 4px; padding: 2px 8px;
-    border: 1px dashed #6366F1; border-radius: 4px;
-    background: #EEF2FF; color: #3730A3;
-    font-family: 'Poppins', sans-serif; font-size: 8px;
-    cursor: pointer;
-  }
-  .cved-add:hover { background: #6366F1; color: #fff; }
-}
-@media print {
-  body { margin-top: 0 !important; }
-  #cv-toolbar, .cved-del, .cved-add { display: none !important; }
-  [contenteditable="true"] { outline: none !important; background: none !important; }
-}
+.evt { line-height: 1.42; }
 </style>
 </head>
 <body>
 
-<div id="cv-toolbar">
-  <button id="cved-toggle" type="button">Düzenle</button>
-  <button id="cved-save" type="button">Kaydet</button>
-  <button id="cved-undo" type="button">Geri Al</button>
-  <span class="cved-hint">Düzenle'yi aç, metne tıkla · Kaydet → cv-tr.html indirir · PDF: Ctrl+P (A4, kenar boşluğu yok, arka plan grafikleri açık)</span>
-</div>
-
 <header class="band">
   <div class="name-block">
-    <div class="name">Ahmet<br>Harun<br>Yalçındağ</div>
+    <div class="name">Ahmet Harun<br>Yalçındağ</div>
     <div class="role">Game Developer</div>
-    <!-- Bu satır özetin son cümlesiyle aynı bilgiyi veriyor; fazla geldiyse birini sil. -->
     <div class="pill"><span class="dot"></span>Tam zamanlı rollere açık · İstanbul / Hibrit / Uzaktan</div>
   </div>
   <div class="contact">
@@ -305,12 +272,7 @@ h3.sub {
   </div>
 </header>
 
-<p class="summary">
-  İstanbul Topkapı Üniversitesi Dijital Oyun Tasarımı (Lisans) mezunuyum. Hem tek başıma hem de farklı
-  disiplinlerden ekiplerle çalışarak PC ve mobilde 3 oyun yayımladım; dördüncüsü şu an geliştirme aşamasında.
-  Unity/C# ile oynanış programlama, mekanik geliştirme, fizik sistemleri, çok oyunculu ağ senkronizasyonu (Netcode)
-  ve mobil performans optimizasyonunda deneyimliyim. Tam zamanlı rollere açığım - İstanbul, hibrit veya uzaktan.
-</p>
+<p class="summary">Unity/C# ile mobil geliştirmeye odaklı Dijital Oyun Tasarımı mezunuyum. Şu anda UDO&#39;da Mobil Oyun Geliştirici stajyeriyim. Google Play&#39;de kapalı testte üç oyunum - biri tek başıma geliştirdiğim çevrimiçi çok oyunculu kelime oyunu - ve Steam&#39;de yayına hazır bir PC oyunum var. Unity Netcode + Relay, mobil performans optimizasyonu ve AdMob&#39;da uygulamalı deneyimliyim.</p>
 
 <div class="body">
 
@@ -318,79 +280,73 @@ h3.sub {
 
     <div class="block">
       <h2 class="sec">Temel Beceriler</h2>
-
+      
+      <div class="subsec">
+        <h3 class="sub">Mobil</h3>
+        <div class="chips">
+          <span class="chip">Unity Mobil</span><span class="chip">Play Console</span><span class="chip">Optimizasyon</span><span class="chip">AdMob</span>
+        </div>
+      </div>
+      
       <div class="subsec">
         <h3 class="sub">Oynanış &amp; Sistemler</h3>
         <div class="chips">
-          <span class="chip">Oynanış Programlama</span>
-          <span class="chip">Mekanik Geliştirme</span>
-          <span class="chip">Sistem Mimarisi</span>
-          <span class="chip">Seviye &amp; Dünya Sistemleri</span>
-          <span class="chip">Dengeleme &amp; Test</span>
+          <span class="chip">Oynanış Prog.</span><span class="chip">Çok Oyunculu</span><span class="chip">Fizik</span><span class="chip">Prototipleme</span>
         </div>
       </div>
-
+      
       <div class="subsec">
         <h3 class="sub">Motor &amp; Kod</h3>
         <div class="chips">
-          <span class="chip">Unity</span>
-          <span class="chip">C#</span>
-          <span class="chip">Unreal</span>
-          <span class="chip">Unity Netcode</span>
-          <span class="chip">Java</span>
-          <span class="chip">HTML / CSS</span>
+          <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Netcode + Relay</span><span class="chip">Unreal</span><span class="chip">Java</span>
         </div>
       </div>
-
+      
       <div class="subsec">
-        <h3 class="sub">Sanat &amp; 3D</h3>
+        <h3 class="sub">Sanat &amp; Araçlar</h3>
         <div class="chips">
-          <span class="chip">Blender</span>
-          <span class="chip">Photoshop</span>
-          <span class="chip">Illustrator</span>
-          <span class="chip">Adobe XD</span>
+          <span class="chip">Blender</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span>
         </div>
       </div>
-
+      
       <div class="subsec">
-        <h3 class="sub">Üretim</h3>
+        <h3 class="sub">Tasarım Yaklaşımı</h3>
         <div class="chips">
-          <span class="chip">Mobil Geliştirme</span>
-          <span class="chip">Performans Optimizasyonu</span>
-          <span class="chip">Hızlı Prototipleme</span>
-          <span class="chip">AI Destekli Pipeline</span>
+          <span class="chip">Mekanik Tasarımı</span><span class="chip">GDD Yazımı</span><span class="chip">Seviye Tasarımı</span><span class="chip">Oyun Testi</span>
         </div>
       </div>
+      
     </div>
 
     <div class="block">
       <h2 class="sec">Eğitim</h2>
+      
       <div class="item">
         <div class="t">Dijital Oyun Tasarımı - Lisans</div>
         <div class="w">İstanbul Topkapı Üniversitesi</div>
         <div class="d">2022 – 2026</div>
       </div>
+      
       <div class="item">
         <div class="t">Lise Diploması</div>
         <div class="w">Karaman TOBB Fen Lisesi</div>
         <div class="d">2018 – 2022</div>
       </div>
+      
     </div>
 
     <div class="block">
       <h2 class="sec">Diller</h2>
+      
       <div class="lang"><span>Türkçe</span><span>Anadil</span></div>
-      <div class="lang"><span>İngilizce</span><span>B1 - Mesleki Okuma</span></div>
+      
+      <div class="lang"><span>İngilizce</span><span>B2 - Mesleki Kullanım</span></div>
+      
     </div>
 
     <div class="block">
       <h2 class="sec">Etkinlikler &amp; Sektör</h2>
-      <div class="evt">ITU Save The Jam - game jam katılımcısı (Unity)</div>
-      <div class="evt">ITU Ruin The Jam - game jam katılımcısı (Unity)</div>
-      <div class="evt">ZoneTalks 3.0 - indie showcase alanı</div>
-      <div class="evt">GameZone Talks - sektör etkinliği katılımcısı</div>
-      <div class="evt">OGEM Talks - kariyer &amp; sektör paneli</div>
-      <div class="evt">Mobidictum - Career In Games konferansı</div>
+      <div class="evt">ITU Save The Jam · ITU Ruin The Jam - game jam (Unity)</div><div class="evt">Mobidictum Career In Games · ZoneTalks 3.0 · GameZone Talks · OGEM Talks</div>
     </div>
 
   </aside>
@@ -398,258 +354,102 @@ h3.sub {
   <main class="main">
 
     <div class="block">
-      <h2 class="sec">Projeler</h2>
-
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">BubbleBlitz DM</div>
-          <div class="proj-role">Solo Game Developer · 7 günlük süreç</div>
+      <h2 class="sec">Deneyim</h2>
+      
+      <div class="exp">
+        <div class="exp-head">
+          <div class="exp-role">Oyun Geliştirici Stajyeri &middot; <span class="exp-org">UDO</span><span class="exp-tag">Mobil</span></div>
+          <div class="exp-date">Ağu 2026 – Devam</div>
         </div>
-        <div class="chips">
-          <span class="chip">Unity</span>
-          <span class="chip g">Mobil / APK</span>
-          <span class="chip a">Casual · Solo</span>
-        </div>
-        <p>Konseptten APK'ya 7 günde tek başıma geliştirdim. Seviye ilerleme sistemlerini ve zorluk dengesini
-        kodladım, müzik çalar özelliğini entegre ettim ve oyunu bağımsız olarak yayımladım. Mobil bir projeyi
-        uçtan uca inşa etme ve yayınlama becerimi kanıtladım.</p>
-        <a class="link" href="https://dazaiwon.itch.io/bubbleblitz-dm">dazaiwon.itch.io/bubbleblitz-dm</a>
+        <p>Şirket içi ekiple Unity/C# ile mobil oyun geliştirme.</p>
       </div>
-
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">Blattodea</div>
-          <div class="proj-role">Gameplay &amp; Mobile Developer · 4 kişilik ekip</div>
+      
+      <div class="exp">
+        <div class="exp-head">
+          <div class="exp-role">Oyun Geliştirici Stajyeri &middot; <span class="exp-org">HiFive Games</span><span class="exp-tag">PC</span></div>
+          <div class="exp-date">Tem – Ağu 2026</div>
         </div>
-        <div class="chips">
-          <span class="chip">Unity</span>
-          <span class="chip g">PC + Mobil</span>
-          <span class="chip a">Tıkla ve Oyna · Bulmaca</span>
-        </div>
-        <p>Temel bellek-nesne etkileşim mekaniklerini kodlayarak doğrusal olmayan bir bulmaca sistemi kurdum.
-        Mobil port optimizasyonunu üstlendim, dokunmatik girdi mimarisini çözdüm ve orta segment Android
-        cihazlarda sabit 60 fps elde ettim. 5 bulmaca odasında akış düzenine katkıda bulundum.</p>
-        <a class="link" href="https://furkanbalci.itch.io/blattodea">furkanbalci.itch.io/blattodea</a>
+        <p>Duyurulmamış bir PC oyununu prototipledim - oynanış sistemlerini kodladım ve kısa bir döngüde temel mekanikler üzerinde iterasyon yaptım.</p>
       </div>
-
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">After the Last Breath</div>
-          <div class="proj-role">Game Developer · 3 kişilik ekip</div>
+      
+      <div class="exp">
+        <div class="exp-head">
+          <div class="exp-role">Lokalizasyon Stajyeri &middot; <span class="exp-org">Locpick</span><span class="exp-tag">EN ↔ TR</span></div>
+          <div class="exp-date">Ağu 2026 – Devam</div>
         </div>
-        <div class="chips">
-          <span class="chip">Unity</span>
-          <span class="chip g">PC / Windows</span>
-          <span class="chip a">Anlatı · Atmosferik</span>
-        </div>
-        <p>Çevresel etkileşim sistemlerini ve diyalogsuz anlatı mekaniklerini geliştirdim. C# olay tetikleyicilerini
-        kodladım ve AI destekli asset pipeline'ını (grafik, ses) koordine ederek 3 kişilik ekibin içerik açısından
-        zengin bir deneyim yayımlamasını sağladım.</p>
-        <a class="link" href="https://dazaiwon.itch.io/at-the-last-breath">dazaiwon.itch.io/at-the-last-breath</a>
+        <p>Mobil oyun reklam kreatifleri ve oyun içi içeriklerin EN-TR lokalizasyonu.</p>
       </div>
-
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">Butik Moving</div>
-          <div class="proj-role">Game Developer · aktif geliştirme</div>
+      
+      <div class="exp">
+        <div class="exp-head">
+          <div class="exp-role">Masa Oyunları Kulübü - Başkan &middot; <span class="exp-org">İstanbul Topkapı Üniversitesi</span></div>
+          <div class="exp-date">2022 – 2025</div>
         </div>
-        <div class="chips">
-          <span class="chip">Unity</span>
-          <span class="chip g">Fizik · Çok Oyunculu</span>
-          <span class="chip a">Party · WIP</span>
-        </div>
-        <p>Prosedürel kol animasyonu ve ragdoll tarzı karakter kontrolü içeren, fizik tabanlı çok oyunculu bir
-        party oyunu geliştiriyorum. Kaotik kooperatif mekanikleri desteklemek için özel bir rigidbody hareket
-        sistemi kurdum. Gerçek zamanlı çok oyunculu senkronizasyon için Unity Netcode entegre ettim.</p>
+        <p>30&#39;u aşkın üye için haftalık oturumlar yürüttüm ve 50&#39;den fazla oyunun yapılandırılmış testini yönettim.</p>
       </div>
-
+      
     </div>
 
     <div class="block">
-      <h2 class="sec">Deneyim</h2>
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-title">Masa Oyunları Kulübü - Başkan</div>
-          <div class="exp-date">2022 – 2025</div>
+      <h2 class="sec">Projeler</h2>
+      
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">CrosswordBattle</div>
+          <div class="proj-role">Solo Geliştirici</div>
         </div>
-        <div class="exp-where">İstanbul Topkapı Üniversitesi</div>
-        <p>30'u aşkın üye için haftalık oturumlar düzenledim, 6 kampüs etkinliği organize ettim ve 50'den fazla
-        oyunun yapılandırılmış oyun testini yürüttüm. Temel mekanik döngülerini, dengelemeyi ve oyuncu etkileşim
-        kalıplarını analiz ederek oynanış sistemleri geliştirme sürecime doğrudan katkı sağladım.</p>
+        <div class="chips">
+          <span class="chip ">Unity</span><span class="chip g">Çevrimiçi Çok Oyunculu</span><span class="chip a">Kelime Bulmaca · Solo</span>
+          <span class="status pending">Google Play · Kapalı Test</span>
+        </div>
+        <p>Tek başıma geliştirdiğim gerçek zamanlı çevrimiçi çok oyunculu kelime oyunu. Unity Netcode + Relay ile eşleştirme, durum senkronizasyonu ve bağlantı kopması yönetimini kapsayan maç altyapısı. Ağırlıklı seçim algoritmasıyla çalışan 10.000+ kelimelik iki dilli veritabanı (1-8 harf). AdMob entegre.</p>
+        
       </div>
+      
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Carry On Together</div>
+          <div class="proj-role">Baş Geliştirici · ekip projesi</div>
+        </div>
+        <div class="chips">
+          <span class="chip ">Unity</span><span class="chip g">PC / Steam</span><span class="chip a">Fizik · Party</span>
+          <span class="status pending">Steam · Yayına Hazır</span>
+        </div>
+        <p>Fizik tabanlı kooperatif party oyunu. Prosedürel kol animasyonu ve ragdoll karakter kontrolü içeren özel rigidbody hareket sistemi, Unity Netcode ile senkronize. Mağaza sayfası hazır, çıkış bekleniyor.</p>
+        
+      </div>
+      
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Blattodea</div>
+          <div class="proj-role">Oynanış &amp; Mobil Geliştirici · 4 kişilik ekip</div>
+        </div>
+        <div class="chips">
+          <span class="chip ">Unity</span><span class="chip g">PC + Mobil</span><span class="chip a">Tıkla ve Oyna · Bulmaca</span>
+          <span class="status pending">Google Play · Kapalı Test</span>
+        </div>
+        <p>Doğrusal olmayan bulmaca sisteminin temelindeki bellek-nesne etkileşim mekaniklerini kodladım. Mobil portu yürüttüm - dokunmatik girdi çakışmalarını çözdüm ve orta segment Android&#39;de sabit 60 fps elde ettim.</p>
+        <a class="link" href="https://furkanbalci.itch.io/blattodea">furkanbalci.itch.io/blattodea</a>
+      </div>
+      
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">LazCar</div>
+          <div class="proj-role">Oynanış Geliştirici · ekip projesi</div>
+        </div>
+        <div class="chips">
+          <span class="chip ">Unity</span><span class="chip g">Mobil</span><span class="chip a">Arcade Yarış</span>
+          <span class="status pending">Google Play · Kapalı Test</span>
+        </div>
+        <p>Mobil arcade yarış - dokunmatik kontrollerde kart yarışı hissi için araç fiziği, drift ve çarpışma tepkisi dengelemesi.</p>
+        
+      </div>
+      
+
+      <div class="other"><b>Diğer Çalışmalar:</b> After the Last Breath - çevresel anlatı sistemi, PC (itch.io) · BubbleBlitz DM - konseptten APK&#39;ya 7 günde, solo (itch.io) · hypercasual mobil prototipler · özel seviye editörü araçları</div>
     </div>
 
   </main>
 </div>
-
-<script>
-/* ============================================================
-   CV EDITOR — no external dependencies. All listeners are
-   delegated on document so "Geri Al" can swap body.innerHTML
-   without losing behaviour. "Kaydet" strips the editing state
-   but keeps toolbar + this script, so the downloaded file can
-   edit itself again.
-   ============================================================ */
-(function () {
-  'use strict';
-
-  var SAVE_NAME = 'cv-tr.html';
-  var EDITABLE = [
-    '.name', '.role', '.pill', '.summary',
-    '.contact > div', '.contact .social a',
-    'h2.sec', 'h3.sub',
-    '.chip', '.item > div', '.lang span', '.evt',
-    '.proj-title', '.proj-role', '.proj p', '.proj .link',
-    '.exp-title', '.exp-date', '.exp-where', '.exp p'
-  ].join(', ');
-  var LIST_ITEMS = ['.chip', '.proj', '.exp'];
-
-  var editing = false;
-  var snapshot = null;
-
-  function q(sel, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
-  }
-
-  function addDelBtn(item, sel) {
-    if (item.querySelector(':scope > .cved-del')) return;
-    var del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'cved-del' + (sel === '.chip' ? ' cved-del-inline' : '');
-    del.setAttribute('contenteditable', 'false');
-    del.title = 'Sil';
-    del.textContent = '×';
-    item.appendChild(del);
-  }
-
-  function decorate() {
-    q(EDITABLE).forEach(function (el) {
-      if (el.closest('#cv-toolbar')) return;
-      el.setAttribute('contenteditable', 'true');
-      el.setAttribute('spellcheck', 'false');
-    });
-    q('.pill .dot').forEach(function (d) { d.setAttribute('contenteditable', 'false'); });
-    LIST_ITEMS.forEach(function (sel) {
-      var parents = [];
-      q(sel).forEach(function (item) {
-        addDelBtn(item, sel);
-        if (parents.indexOf(item.parentNode) === -1) parents.push(item.parentNode);
-      });
-      parents.forEach(function (parent) {
-        var items = q(sel, parent).filter(function (it) { return it.parentNode === parent; });
-        var last = items[items.length - 1];
-        if (!last) return;
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cved-add';
-        btn.setAttribute('data-item', sel);
-        btn.textContent = '+ Ekle';
-        parent.insertBefore(btn, last.nextSibling);
-      });
-    });
-  }
-
-  function undecorate() {
-    q('[contenteditable]').forEach(function (el) {
-      el.removeAttribute('contenteditable');
-      el.removeAttribute('spellcheck');
-    });
-    q('.cved-del, .cved-add').forEach(function (el) { el.parentNode.removeChild(el); });
-  }
-
-  function setEditing(on) {
-    editing = on;
-    document.body.classList.toggle('cved-editing', on);
-    if (on) { decorate(); } else { undecorate(); }
-    var t = document.getElementById('cved-toggle');
-    if (t) {
-      t.classList.toggle('on', on);
-      t.textContent = on ? 'Düzenleme Açık' : 'Düzenle';
-    }
-  }
-
-  function save() {
-    var was = editing;
-    if (was) setEditing(false);
-    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    snapshot = document.body.innerHTML;
-    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = SAVE_NAME;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    if (was) setEditing(true);
-  }
-
-  function undo() {
-    if (editing) setEditing(false);
-    if (snapshot !== null) document.body.innerHTML = snapshot;
-    editing = false;
-    document.body.classList.remove('cved-editing');
-  }
-
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    if (t.id === 'cved-toggle') { setEditing(!editing); return; }
-    if (t.id === 'cved-save') { save(); return; }
-    if (t.id === 'cved-undo') { undo(); return; }
-    if (t.classList.contains('cved-del')) {
-      var item = t.closest('.chip, .proj, .exp');
-      if (item) item.parentNode.removeChild(item);
-      return;
-    }
-    if (t.classList.contains('cved-add')) {
-      var sel = t.getAttribute('data-item');
-      var prev = t.previousElementSibling;
-      while (prev && !prev.matches(sel)) prev = prev.previousElementSibling;
-      if (prev) {
-        var clone = prev.cloneNode(true);
-        t.parentNode.insertBefore(clone, t);
-        addDelBtn(clone, sel);
-        var first = clone.querySelector('[contenteditable="true"]') || clone;
-        if (first.focus) first.focus();
-      }
-      return;
-    }
-    if (editing) {
-      var link = t.closest('a');
-      if (link && !link.closest('#cv-toolbar')) e.preventDefault();
-    }
-  });
-
-  /* Paste hygiene: plain text only, never rich formatting from Word / web. */
-  document.addEventListener('paste', function (e) {
-    var el = e.target && e.target.closest ? e.target.closest('[contenteditable="true"]') : null;
-    if (!el) return;
-    e.preventDefault();
-    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
-    if (text) document.execCommand('insertText', false, text);
-  }, true);
-
-  document.addEventListener('drop', function (e) {
-    if (e.target && e.target.closest && e.target.closest('[contenteditable="true"]')) e.preventDefault();
-  }, true);
-
-  document.addEventListener('keydown', function (e) {
-    if (!editing) return;
-    if ((e.ctrlKey || e.metaKey) && ['b', 'i', 'u'].indexOf(e.key.toLowerCase()) !== -1) {
-      if (e.target && e.target.closest && e.target.closest('[contenteditable="true"]')) e.preventDefault();
-    }
-  });
-
-  function init() { snapshot = document.body.innerHTML; }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-
-
 
 </body></html>

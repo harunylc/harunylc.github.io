@@ -1,0 +1,473 @@
+{
+  "_readme": "TEK GERÇEK KAYNAK. Metin sadece burada değişir. Sonra: python src/build.py",
+  "version": 4,
+  "status_labels": {
+    "closed_testing": {
+      "en": "Google Play · Closed Testing",
+      "tr": "Google Play · Kapalı Test"
+    },
+    "released": {
+      "en": "Google Play · Released",
+      "tr": "Google Play · Yayında"
+    },
+    "steam_ready": {
+      "en": "Steam · Launch Ready",
+      "tr": "Steam · Yayına Hazır"
+    },
+    "itch": {
+      "en": "itch.io · Released",
+      "tr": "itch.io · Yayında"
+    }
+  },
+  "meta": {
+    "name_lines": [
+      "Ahmet Harun",
+      "Yalçındağ"
+    ],
+    "role": {
+      "en": "Game Developer",
+      "tr": "Game Developer"
+    },
+    "pill": {
+      "en": "Open to full-time roles · Istanbul / Hybrid / Remote",
+      "tr": "Tam zamanlı rollere açık · İstanbul / Hibrit / Uzaktan"
+    },
+    "phone": "+90 546 805 82 89",
+    "phone_href": "tel:+905468058289",
+    "email": "hrn.ylc.7007@gmail.com",
+    "site": "harunylc.github.io",
+    "itch": "dazaiwon.itch.io",
+    "linkedin": "https://www.linkedin.com/in/ahmet-harun-yal%C3%A7%C4%B1nda%C4%9F-5b822b1b5/",
+    "github": "https://github.com/harunylc",
+    "location": {
+      "en": "Istanbul, Türkiye",
+      "tr": "İstanbul, Türkiye"
+    }
+  },
+  "summary": {
+    "en": "Digital Game Design graduate focused on mobile development in Unity/C#. Currently a Mobile Game Developer intern at UDO. Three titles in closed testing on Google Play - including a solo-built online multiplayer word game - plus a Steam-ready PC title. Hands-on with Unity Netcode + Relay, mobile performance optimization and AdMob.",
+    "tr": "Unity/C# ile mobil geliştirmeye odaklı Dijital Oyun Tasarımı mezunuyum. Şu anda UDO'da Mobil Oyun Geliştirici stajyeriyim. Google Play'de kapalı testte üç oyunum - biri tek başıma geliştirdiğim çevrimiçi çok oyunculu kelime oyunu - ve Steam'de yayına hazır bir PC oyunum var. Unity Netcode + Relay, mobil performans optimizasyonu ve AdMob'da uygulamalı deneyimliyim."
+  },
+  "skills": [
+    {
+      "title": {
+        "en": "Mobile",
+        "tr": "Mobil"
+      },
+      "items": [
+        {
+          "en": "Unity Mobile",
+          "tr": "Unity Mobil"
+        },
+        {
+          "en": "Play Console",
+          "tr": "Play Console"
+        },
+        {
+          "en": "Optimization",
+          "tr": "Optimizasyon"
+        },
+        {
+          "en": "AdMob",
+          "tr": "AdMob"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Gameplay & Systems",
+        "tr": "Oynanış & Sistemler"
+      },
+      "items": [
+        {
+          "en": "Gameplay Prog.",
+          "tr": "Oynanış Prog."
+        },
+        {
+          "en": "Multiplayer",
+          "tr": "Çok Oyunculu"
+        },
+        {
+          "en": "Physics",
+          "tr": "Fizik"
+        },
+        {
+          "en": "Prototyping",
+          "tr": "Prototipleme"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Engine & Code",
+        "tr": "Motor & Kod"
+      },
+      "items": [
+        {
+          "en": "Unity",
+          "tr": "Unity"
+        },
+        {
+          "en": "C#",
+          "tr": "C#"
+        },
+        {
+          "en": "Netcode + Relay",
+          "tr": "Netcode + Relay"
+        },
+        {
+          "en": "Unreal",
+          "tr": "Unreal"
+        },
+        {
+          "en": "Java",
+          "tr": "Java"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Art & Tools",
+        "tr": "Sanat & Araçlar"
+      },
+      "items": [
+        {
+          "en": "Blender",
+          "tr": "Blender"
+        },
+        {
+          "en": "Photoshop",
+          "tr": "Photoshop"
+        },
+        {
+          "en": "Illustrator",
+          "tr": "Illustrator"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Design Thinking",
+        "tr": "Tasarım Yaklaşımı"
+      },
+      "items": [
+        {
+          "en": "Mechanic Design",
+          "tr": "Mekanik Tasarımı"
+        },
+        {
+          "en": "GDD Writing",
+          "tr": "GDD Yazımı"
+        },
+        {
+          "en": "Level Design",
+          "tr": "Seviye Tasarımı"
+        },
+        {
+          "en": "Playtesting",
+          "tr": "Oyun Testi"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": {
+        "en": "Digital Game Design",
+        "tr": "Dijital Oyun Tasarımı - Lisans"
+      },
+      "where": {
+        "en": "Istanbul Topkapı University",
+        "tr": "İstanbul Topkapı Üniversitesi"
+      },
+      "date": "2022 – 2026"
+    },
+    {
+      "title": {
+        "en": "High School Diploma",
+        "tr": "Lise Diploması"
+      },
+      "where": {
+        "en": "Karaman TOBB Fen Lisesi",
+        "tr": "Karaman TOBB Fen Lisesi"
+      },
+      "date": "2018 – 2022"
+    }
+  ],
+  "languages": [
+    {
+      "name": {
+        "en": "Turkish",
+        "tr": "Türkçe"
+      },
+      "level": {
+        "en": "Native",
+        "tr": "Anadil"
+      }
+    },
+    {
+      "name": {
+        "en": "English",
+        "tr": "İngilizce"
+      },
+      "level": {
+        "en": "B2 - Professional Working",
+        "tr": "B2 - Mesleki Kullanım"
+      }
+    }
+  ],
+  "events": [
+    {
+      "en": "ITU Save The Jam · ITU Ruin The Jam - game jams (Unity)",
+      "tr": "ITU Save The Jam · ITU Ruin The Jam - game jam (Unity)"
+    },
+    {
+      "en": "Mobidictum Career In Games · ZoneTalks 3.0 · GameZone Talks · OGEM Talks",
+      "tr": "Mobidictum Career In Games · ZoneTalks 3.0 · GameZone Talks · OGEM Talks"
+    }
+  ],
+  "experience": [
+    {
+      "role": {
+        "en": "Game Developer Intern",
+        "tr": "Oyun Geliştirici Stajyeri"
+      },
+      "org": "UDO",
+      "date": {
+        "en": "Aug 2026 – Present",
+        "tr": "Ağu 2026 – Devam"
+      },
+      "tag": {
+        "en": "Mobile",
+        "tr": "Mobil"
+      },
+      "desc": {
+        "en": "Mobile game development in Unity/C# with the in-house team.",
+        "tr": "Şirket içi ekiple Unity/C# ile mobil oyun geliştirme."
+      }
+    },
+    {
+      "role": {
+        "en": "Game Developer Intern",
+        "tr": "Oyun Geliştirici Stajyeri"
+      },
+      "org": "HiFive Games",
+      "date": {
+        "en": "Jul – Aug 2026",
+        "tr": "Tem – Ağu 2026"
+      },
+      "tag": {
+        "en": "PC",
+        "tr": "PC"
+      },
+      "desc": {
+        "en": "Prototyped an unannounced PC title - implemented gameplay systems and iterated on core mechanics in a short prototyping cycle.",
+        "tr": "Duyurulmamış bir PC oyununu prototipledim - oynanış sistemlerini kodladım ve kısa bir döngüde temel mekanikler üzerinde iterasyon yaptım."
+      }
+    },
+    {
+      "role": {
+        "en": "Localization Intern",
+        "tr": "Lokalizasyon Stajyeri"
+      },
+      "org": "Locpick",
+      "date": {
+        "en": "Aug 2026 – Present",
+        "tr": "Ağu 2026 – Devam"
+      },
+      "tag": {
+        "en": "EN ↔ TR",
+        "tr": "EN ↔ TR"
+      },
+      "desc": {
+        "en": "Localization of mobile game ad creatives and in-game content, EN to TR.",
+        "tr": "Mobil oyun reklam kreatifleri ve oyun içi içeriklerin EN-TR lokalizasyonu."
+      }
+    },
+    {
+      "role": {
+        "en": "Board Game Club - President",
+        "tr": "Masa Oyunları Kulübü - Başkan"
+      },
+      "org": {
+        "en": "Istanbul Topkapı University",
+        "tr": "İstanbul Topkapı Üniversitesi"
+      },
+      "date": "2022 – 2025",
+      "desc": {
+        "en": "Ran weekly sessions for 30+ members and facilitated structured playtesting of 50+ titles.",
+        "tr": "30'u aşkın üye için haftalık oturumlar yürüttüm ve 50'den fazla oyunun yapılandırılmış testini yönettim."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "title": "CrosswordBattle",
+      "role": {
+        "en": "Solo Developer",
+        "tr": "Solo Geliştirici"
+      },
+      "status": "closed_testing",
+      "tags": [
+        {
+          "label": "Unity",
+          "style": ""
+        },
+        {
+          "label": {
+            "en": "Online Multiplayer",
+            "tr": "Çevrimiçi Çok Oyunculu"
+          },
+          "style": "g"
+        },
+        {
+          "label": {
+            "en": "Word Puzzle · Solo",
+            "tr": "Kelime Bulmaca · Solo"
+          },
+          "style": "a"
+        }
+      ],
+      "desc": {
+        "en": "Solo-built real-time online multiplayer word game. Match infrastructure on Unity Netcode + Relay covering matchmaking, state synchronization and disconnect handling. Bilingual 10,000+ word database (1-8 letters) driven by a weighted selection algorithm. AdMob integrated.",
+        "tr": "Tek başıma geliştirdiğim gerçek zamanlı çevrimiçi çok oyunculu kelime oyunu. Unity Netcode + Relay ile eşleştirme, durum senkronizasyonu ve bağlantı kopması yönetimini kapsayan maç altyapısı. Ağırlıklı seçim algoritmasıyla çalışan 10.000+ kelimelik iki dilli veritabanı (1-8 harf). AdMob entegre."
+      },
+      "link": null
+    },
+    {
+      "title": "Carry On Together",
+      "role": {
+        "en": "Lead Developer · team project",
+        "tr": "Baş Geliştirici · ekip projesi"
+      },
+      "status": "steam_ready",
+      "tags": [
+        {
+          "label": "Unity",
+          "style": ""
+        },
+        {
+          "label": {
+            "en": "PC / Steam",
+            "tr": "PC / Steam"
+          },
+          "style": "g"
+        },
+        {
+          "label": {
+            "en": "Physics · Party",
+            "tr": "Fizik · Party"
+          },
+          "style": "a"
+        }
+      ],
+      "desc": {
+        "en": "Physics-based co-op party game. Custom rigidbody movement system with procedural arm animation and ragdoll character control, synchronized over Unity Netcode. Store page complete, launch pending.",
+        "tr": "Fizik tabanlı kooperatif party oyunu. Prosedürel kol animasyonu ve ragdoll karakter kontrolü içeren özel rigidbody hareket sistemi, Unity Netcode ile senkronize. Mağaza sayfası hazır, çıkış bekleniyor."
+      },
+      "link": null
+    },
+    {
+      "title": "Blattodea",
+      "role": {
+        "en": "Gameplay & Mobile Developer · 4-person team",
+        "tr": "Oynanış & Mobil Geliştirici · 4 kişilik ekip"
+      },
+      "status": "closed_testing",
+      "tags": [
+        {
+          "label": "Unity",
+          "style": ""
+        },
+        {
+          "label": {
+            "en": "PC + Mobile",
+            "tr": "PC + Mobil"
+          },
+          "style": "g"
+        },
+        {
+          "label": {
+            "en": "Point & Click · Puzzle",
+            "tr": "Tıkla ve Oyna · Bulmaca"
+          },
+          "style": "a"
+        }
+      ],
+      "desc": {
+        "en": "Programmed the core memory-object interaction mechanics behind a non-linear puzzle system. Led the mobile port - resolved touch input conflicts and hit stable 60fps on mid-range Android.",
+        "tr": "Doğrusal olmayan bulmaca sisteminin temelindeki bellek-nesne etkileşim mekaniklerini kodladım. Mobil portu yürüttüm - dokunmatik girdi çakışmalarını çözdüm ve orta segment Android'de sabit 60 fps elde ettim."
+      },
+      "link": "furkanbalci.itch.io/blattodea"
+    },
+    {
+      "title": "LazCar",
+      "role": {
+        "en": "Gameplay Developer · team project",
+        "tr": "Oynanış Geliştirici · ekip projesi"
+      },
+      "status": "closed_testing",
+      "tags": [
+        {
+          "label": "Unity",
+          "style": ""
+        },
+        {
+          "label": {
+            "en": "Mobile",
+            "tr": "Mobil"
+          },
+          "style": "g"
+        },
+        {
+          "label": {
+            "en": "Arcade Racing",
+            "tr": "Arcade Yarış"
+          },
+          "style": "a"
+        }
+      ],
+      "desc": {
+        "en": "Mobile arcade racing - tuned vehicle physics, drift and collision response for a kart-racer game feel on touch controls.",
+        "tr": "Mobil arcade yarış - dokunmatik kontrollerde kart yarışı hissi için araç fiziği, drift ve çarpışma tepkisi dengelemesi."
+      },
+      "link": null
+    }
+  ],
+  "other_work": {
+    "title": {
+      "en": "Other Work",
+      "tr": "Diğer Çalışmalar"
+    },
+    "text": {
+      "en": "After the Last Breath - environmental narrative system, PC (itch.io) · BubbleBlitz DM - concept to APK in 7 days, solo (itch.io) · hypercasual mobile prototypes · custom level editor tooling",
+      "tr": "After the Last Breath - çevresel anlatı sistemi, PC (itch.io) · BubbleBlitz DM - konseptten APK'ya 7 günde, solo (itch.io) · hypercasual mobil prototipler · özel seviye editörü araçları"
+    }
+  },
+  "labels": {
+    "core_skills": {
+      "en": "Core Skills",
+      "tr": "Temel Beceriler"
+    },
+    "education": {
+      "en": "Education",
+      "tr": "Eğitim"
+    },
+    "languages": {
+      "en": "Languages",
+      "tr": "Diller"
+    },
+    "events": {
+      "en": "Events & Industry",
+      "tr": "Etkinlikler & Sektör"
+    },
+    "experience": {
+      "en": "Experience",
+      "tr": "Deneyim"
+    },
+    "projects": {
+      "en": "Projects",
+      "tr": "Projeler"
+    }
+  }
+}
