@@ -1,6 +1,6 @@
 {
   "_readme": "TEK GERÇEK KAYNAK. Metin sadece burada değişir. Sonra: python src/build.py",
-  "version": 4,
+  "version": 5,
   "status_labels": {
     "closed_testing": {
       "en": "Google Play · Closed Testing",
@@ -45,8 +45,8 @@
     }
   },
   "summary": {
-    "en": "Digital Game Design graduate focused on mobile development in Unity/C#. Currently a Mobile Game Developer intern at UDO. Three titles in closed testing on Google Play - including a solo-built online multiplayer word game - plus a Steam-ready PC title. Hands-on with Unity Netcode + Relay, mobile performance optimization and AdMob.",
-    "tr": "Unity/C# ile mobil geliştirmeye odaklı Dijital Oyun Tasarımı mezunuyum. Şu anda UDO'da Mobil Oyun Geliştirici stajyeriyim. Google Play'de kapalı testte üç oyunum - biri tek başıma geliştirdiğim çevrimiçi çok oyunculu kelime oyunu - ve Steam'de yayına hazır bir PC oyunum var. Unity Netcode + Relay, mobil performans optimizasyonu ve AdMob'da uygulamalı deneyimliyim."
+    "en": "Digital Game Design graduate focused on mobile development in Unity/C#. Currently a Mobile Game Developer intern at UDO. Published a solo-built online multiplayer word game on Google Play, with two more titles in closed testing and a Steam-ready PC title. Hands-on with Unity Netcode + Relay, mobile performance optimization and AdMob.",
+    "tr": "Unity/C# ile mobil geliştirmeye odaklı Dijital Oyun Tasarımı mezunuyum. Şu anda UDO'da Mobil Oyun Geliştirici stajyeriyim. Tek başıma geliştirdiğim çevrimiçi çok oyunculu kelime oyunum Google Play'de yayında; iki oyunum kapalı testte, bir PC oyunum Steam'de yayına hazır. Unity Netcode + Relay, mobil performans optimizasyonu ve AdMob'da uygulamalı deneyimliyim."
   },
   "skills": [
     {
@@ -307,7 +307,7 @@
         "en": "Solo Developer",
         "tr": "Solo Geliştirici"
       },
-      "status": "closed_testing",
+      "status": "released",
       "tags": [
         {
           "label": "Unity",
@@ -329,10 +329,10 @@
         }
       ],
       "desc": {
-        "en": "Solo-built real-time online multiplayer word game. Match infrastructure on Unity Netcode + Relay covering matchmaking, state synchronization and disconnect handling. Bilingual 10,000+ word database (1-8 letters) driven by a weighted selection algorithm. AdMob integrated.",
-        "tr": "Tek başıma geliştirdiğim gerçek zamanlı çevrimiçi çok oyunculu kelime oyunu. Unity Netcode + Relay ile eşleştirme, durum senkronizasyonu ve bağlantı kopması yönetimini kapsayan maç altyapısı. Ağırlıklı seçim algoritmasıyla çalışan 10.000+ kelimelik iki dilli veritabanı (1-8 harf). AdMob entegre."
+        "en": "Solo-built real-time online multiplayer word game, published on Google Play. Match infrastructure on Unity Netcode + Relay covering matchmaking, state synchronization and disconnect handling. Bilingual 10,000+ word database (1-8 letters) driven by a weighted selection algorithm. AdMob integrated.",
+        "tr": "Tek başıma geliştirip Google Play'de yayımladığım gerçek zamanlı çevrimiçi çok oyunculu kelime oyunu. Unity Netcode + Relay ile eşleştirme, durum senkronizasyonu ve bağlantı kopması yönetimini kapsayan maç altyapısı. Ağırlıklı seçim algoritmasıyla çalışan 10.000+ kelimelik iki dilli veritabanı (1-8 harf). AdMob entegre."
       },
-      "link": null
+      "link": "play.google.com/store/apps/details?id=com.harunylc.crosswordbattle"
     },
     {
       "title": "Carry On Together",

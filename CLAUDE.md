@@ -95,10 +95,13 @@ yayımlanmış oyun" iddiaları kaldırıldı çünkü içerik kuralı gereği k
 - [x] Taşma korumasını gerçek taşmayla test et — delik çıktı, düzeltildi (2026-08)
 - [x] WeasyPrint GTK3 sorunu — GTK3 runtime kuruldu, lokal build çalışıyor (2026-08)
 - [x] Sitenin elle yazılan bölümlerini (hero/about/skills/meta) cv.json'la uyumla (2026-08)
-- [ ] Oyunlar çıkınca `cv.json` → `status`: `closed_testing` → `released` **+ sitenin
-      elle yazılan bölümlerindeki "kapalı test" ifadelerini de güncelle**
+- [x] CrosswordBattle yayınlandı → `released` + Play linki + özet/hero/meta güncellendi (2026-08)
+- [ ] Blattodea ve LazCar çıkınca `cv.json` → `status`: `closed_testing` → `released`,
+      Carry On Together Steam'e çıkınca `steam_ready` → store linkli yayın durumu **+ sitenin
+      elle yazılan bölümlerindeki "kapalı test / yayına hazır" ifadelerini de güncelle**
 - [ ] CrosswordBattle'a Firebase + GameAnalytics; **canlıda çalıştıktan sonra** CV'ye ekle
-- [ ] Kelime veritabanının kaynağını/lisansını kontrol et (ticari yayın öncesi)
+- [ ] ⚠️ **ACİL: Kelime veritabanının kaynağını/lisansını kontrol et** — oyun artık
+      ticari olarak yayında (2026-08), bu kontrol "yayın öncesi" yapılacaktı
 
 ## İçerik kuralları
 
