@@ -1,31 +1,31 @@
 {
   "_readme": "TEK GERÇEK KAYNAK. Metin sadece burada değişir. Sonra: python src/build.py",
-  "version": 11,
+  "version": 12,
   "max_pages": 1,
   "status_labels": {
     "closed_testing": {
-      "en": "Google Play · Closed Testing",
-      "tr": "Google Play · Kapalı Test"
+      "en": "Closed Testing on Google Play",
+      "tr": "Google Play'de kapalı testte"
     },
     "released": {
-      "en": "Google Play · Released",
-      "tr": "Google Play · Yayında"
+      "en": "Released on Google Play",
+      "tr": "Google Play'de yayında"
     },
     "steam_ready": {
-      "en": "Steam · Launch Ready",
-      "tr": "Steam · Yayına Hazır"
+      "en": "Launch Ready on Steam",
+      "tr": "Steam'de yayına hazır"
     },
     "itch": {
-      "en": "itch.io · Released",
-      "tr": "itch.io · Yayında"
+      "en": "Released on itch.io",
+      "tr": "itch.io'da yayında"
     },
     "steam_released": {
-      "en": "Steam · Released (Nov 2026)",
-      "tr": "Steam · Yayında (Kasım 2026)"
+      "en": "Released on Steam (Nov 2026)",
+      "tr": "Steam'de yayında (Kasım 2026)"
     },
     "early_access": {
-      "en": "Google Play · Early Access",
-      "tr": "Google Play · Erken Erişim"
+      "en": "Early Access on Google Play",
+      "tr": "Google Play'de erken erişimde"
     }
   },
   "meta": {
@@ -286,8 +286,8 @@
     {
       "title": "Carry On Together",
       "role": {
-        "en": "Lead Developer · Butiq Games",
-        "tr": "Baş Geliştirici · Butiq Games"
+        "en": "Lead Developer, Butiq Games",
+        "tr": "Baş Geliştirici, Butiq Games"
       },
       "status": "steam_released",
       "stack": {
@@ -323,8 +323,8 @@
     {
       "title": "Blattodea",
       "role": {
-        "en": "Gameplay & Mobile Developer · 4-Person Team",
-        "tr": "Oynanış & Mobil Geliştirici · 4 Kişilik Ekip"
+        "en": "Gameplay & Mobile Developer, 4-Person Team",
+        "tr": "Oynanış & Mobil Geliştirici, 4 Kişilik Ekip"
       },
       "status": "early_access",
       "stack": {
@@ -363,8 +363,8 @@
     {
       "title": "LazCar GP",
       "role": {
-        "en": "Gameplay Developer · Team Project",
-        "tr": "Oynanış Geliştirici · Ekip Projesi"
+        "en": "Gameplay Developer, Team Project",
+        "tr": "Oynanış Geliştirici, Ekip Projesi"
       },
       "status": "released",
       "stack": {
