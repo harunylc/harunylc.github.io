@@ -88,12 +88,6 @@ p.summary { text-align: left; }
 /* deneyim / proje girdileri */
 .entry { margin-bottom: 1.4mm; break-inside: avoid; }
 .entry:last-child { margin-bottom: 0; }
-.entry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4mm;
-}
 h3 {
   font-size: 10pt;
   font-weight: 700;
@@ -101,10 +95,13 @@ h3 {
 }
 h3 .org { font-weight: 700; color: var(--accent); }
 h3 .role { font-weight: 400; color: var(--muted); }
+/* Tarih/durum basligin ICINDE, ayni metin satirinda. Saga yasli ayri kutu
+   (flex space-between) pdfminer/pdftotext'te basliktan kopup baska girdinin
+   altina dusuyordu (2026-12 testi). */
 .date {
   font-size: 9pt;
+  font-weight: 400;
   color: var(--muted);
-  white-space: nowrap;
 }
 .meta {
   font-size: 8.8pt;
@@ -156,10 +153,7 @@ li::marker { color: var(--accent); }
   <h2>{{ t(L.experience) }}</h2>
   {% for x in cv.experience %}
   <div class="entry">
-    <div class="entry-head">
-      <h3>{{ t(x.role) }} | <span class="org">{{ t(x.org) }}</span></h3>
-      <span class="date">{{ t(x.date) }}</span>
-    </div>
+    <h3>{{ t(x.role) }} | <span class="org">{{ t(x.org) }}</span> <span class="date">| {{ t(x.date) }}</span></h3>
     <ul>{% for b in t(x.bullets) %}<li>{{ b }}</li>{% endfor %}</ul>
   </div>
   {% endfor %}
@@ -169,10 +163,7 @@ li::marker { color: var(--accent); }
   <h2>{{ t(L.projects) }}</h2>
   {% for p in cv.projects %}
   <div class="entry">
-    <div class="entry-head">
-      <h3>{{ p.title }} | <span class="role">{{ t(p.role) }}</span></h3>
-      <span class="date">{{ t(S[p.status]) }}</span>
-    </div>
+    <h3>{{ p.title }} | <span class="role">{{ t(p.role) }}</span> <span class="date">| {{ t(S[p.status]) }}</span></h3>
     <p class="meta">{{ t(L.tech) }}: {{ t(p.stack) }}{% if p.link %} | <a href="https://{{ p.link }}">{{ p.link }}</a>{% endif %}</p>
     <ul>{% for b in t(p.bullets) %}<li>{{ b }}</li>{% endfor %}</ul>
   </div>
@@ -184,10 +175,7 @@ li::marker { color: var(--accent); }
   <h2>{{ t(L.education) }}</h2>
   {% for e in cv.education %}
   <div class="entry">
-    <div class="entry-head">
-      <h3>{{ t(e.title) }} | <span class="org">{{ t(e.where) }}</span></h3>
-      <span class="date">{{ e.date }}</span>
-    </div>
+    <h3>{{ t(e.title) }} | <span class="org">{{ t(e.where) }}</span> <span class="date">| {{ e.date }}</span></h3>
   </div>
   {% endfor %}
 </section>
@@ -196,10 +184,7 @@ li::marker { color: var(--accent); }
   <h2>{{ t(L.leadership) }}</h2>
   {% for x in cv.leadership %}
   <div class="entry">
-    <div class="entry-head">
-      <h3>{{ t(x.role) }} | <span class="org">{{ t(x.org) }}</span></h3>
-      <span class="date">{{ t(x.date) }}</span>
-    </div>
+    <h3>{{ t(x.role) }} | <span class="org">{{ t(x.org) }}</span> <span class="date">| {{ t(x.date) }}</span></h3>
     <ul>{% for b in t(x.bullets) %}<li>{{ b }}</li>{% endfor %}</ul>
   </div>
   {% endfor %}

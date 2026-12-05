@@ -1,6 +1,6 @@
 {
   "_readme": "TEK GERÇEK KAYNAK. Metin sadece burada değişir. Sonra: python src/build.py",
-  "version": 9,
+  "version": 11,
   "max_pages": 1,
   "status_labels": {
     "closed_testing": {
@@ -35,8 +35,8 @@
       "tr": "Oyun Geliştirici (Game Developer)"
     },
     "headline": {
-      "en": "Unity & C# | Mobile Games | Online Multiplayer",
-      "tr": "Unity & C# | Mobil Oyunlar | Çevrimiçi Çok Oyunculu"
+      "en": "Unity & C# | Gameplay Programming | Online Multiplayer | Mobile & PC",
+      "tr": "Unity & C# | Oynanış Programlama | Çevrimiçi Çok Oyunculu | Mobil & PC"
     },
     "availability": {
       "en": "Open to full-time roles: Istanbul (on-site / hybrid) or remote",
@@ -57,8 +57,8 @@
     }
   },
   "summary": {
-    "en": "Unity/C# Game Developer and Digital Game Design graduate focused on mobile and online multiplayer games, with three released titles and one in early access. Solo-built CrosswordBattle, a real-time multiplayer word game on Google Play, and led development of Carry On Together, a physics-based online co-op game on Steam (published by Red Axe Games). Currently a Game Developer Intern at UDO; built the core mechanics and level editor of a mobile game. Strong in gameplay programming, Unity Netcode/Relay, physics and mobile optimization.",
-    "tr": "Unity ve C# ile mobil ve çevrimiçi çok oyunculu oyunlara odaklanan, yayında üç, erken erişimde bir oyunu olan Dijital Oyun Tasarımı mezunu Oyun Geliştirici. Çok oyunculu kelime oyunu CrosswordBattle'ı (Google Play) tek başıma geliştirdim; fizik tabanlı co-op oyun Carry On Together'ın (Steam, yayıncı: Red Axe Games) geliştirmesini yönettim. UDO'da Oyun Geliştirici Stajyeri olarak bir mobil oyunun temel mekaniklerini ve seviye editörünü yazdım. Oynanış programlama, Unity Netcode/Relay, fizik ve mobil optimizasyonda deneyimliyim."
+    "en": "Unity/C# Game Developer and Digital Game Design graduate specializing in gameplay programming, online multiplayer and mobile, with three released titles and one in early access. Solo-built CrosswordBattle, a real-time multiplayer word game on Google Play, and led development of Carry On Together, a physics-based online co-op game on Steam (published by Red Axe Games). Completed game development internships at UDO and HiFive Games, including the core mechanics and level editor of a mobile game. Strong in Unity Netcode/Relay, game physics and performance optimization.",
+    "tr": "Oynanış programlama, çevrimiçi çok oyunculu ve mobil alanlarında uzmanlaşan, yayında üç, erken erişimde bir oyunu olan Unity/C# Oyun Geliştirici ve Dijital Oyun Tasarımı mezunu. Çok oyunculu kelime oyunu CrosswordBattle'ı (Google Play) tek başıma geliştirdim; fizik tabanlı co-op oyun Carry On Together'ın (Steam, yayıncı: Red Axe Games) geliştirmesini yönettim. UDO ve HiFive Games'te staj yaptım; UDO'da bir mobil oyunun temel mekaniklerini ve seviye editörünü yazdım. Unity Netcode/Relay, oyun fiziği ve optimizasyonda deneyimliyim."
   },
   "skills": [
     {
@@ -162,14 +162,14 @@
       },
       "items": {
         "en": [
-          "Git",
+          "Git (Version Control)",
           "GitHub",
           "Blender",
           "Adobe Photoshop",
           "Adobe Illustrator"
         ],
         "tr": [
-          "Git",
+          "Git (Sürüm Kontrolü / Version Control)",
           "GitHub",
           "Blender",
           "Adobe Photoshop",
@@ -187,17 +187,17 @@
       },
       "org": "UDO",
       "date": {
-        "en": "Aug 2026 – Present",
-        "tr": "Ağu 2026 – Devam"
+        "en": "Aug 2026 – Sep 2026",
+        "tr": "Ağu 2026 – Eyl 2026"
       },
       "bullets": {
         "en": [
-          "Developed an unreleased mobile game in Unity/C# as part of UDO's in-house team.",
-          "Programmed the game's core mechanics and built its level editor tool."
+          "Developed an unreleased mobile game in Unity/C# with UDO's in-house team.",
+          "Implemented the game's core mechanics and its level editor tool."
         ],
         "tr": [
           "UDO'nun şirket içi ekibinde Unity/C# ile yayımlanmamış bir mobil oyun geliştirdik.",
-          "Oyunun temel mekaniklerini kodladım ve seviye editörünü geliştirdim."
+          "Oyunun temel mekaniklerini ve seviye editörünü kodladım."
         ]
       }
     },
@@ -213,7 +213,7 @@
       },
       "bullets": {
         "en": [
-          "Built a prototype of an unannounced PC title: implemented core gameplay systems and iterated on mechanics in a short cycle."
+          "Prototyped an unannounced PC title, coding its core gameplay systems and iterating on mechanics in a short cycle."
         ],
         "tr": [
           "Duyurulmamış bir PC oyununun prototipini hazırladım; temel oynanış sistemlerini kodlayıp mekaniklerde hızlı iterasyon yaptım."
@@ -227,15 +227,15 @@
       },
       "org": "Locpick",
       "date": {
-        "en": "Aug 2026 – Present",
-        "tr": "Ağu 2026 – Devam"
+        "en": "Aug 2026 – Sep 2026",
+        "tr": "Ağu 2026 – Eyl 2026"
       },
       "bullets": {
         "en": [
-          "Localize mobile game ad creatives and in-game text from English to Turkish."
+          "Localized mobile game ad creatives and in-game text from English to Turkish."
         ],
         "tr": [
-          "Mobil oyun reklam kreatiflerini ve oyun içi metinleri İngilizceden Türkçeye yerelleştiriyorum."
+          "Mobil oyun reklam kreatiflerini ve oyun içi metinleri İngilizceden Türkçeye yerelleştirdim."
         ]
       }
     }
@@ -271,14 +271,14 @@
       ],
       "bullets": {
         "en": [
-          "Designed, developed and published a real-time online multiplayer word game on Google Play as the sole developer.",
-          "Built the match infrastructure on Unity Netcode and Unity Relay: matchmaking, state synchronization and disconnect handling.",
-          "Built a bilingual 10,000+ word database (1–8 letters) with a weighted word-selection algorithm; integrated AdMob ads."
+          "Designed and published a real-time online multiplayer word game on Google Play as the sole developer.",
+          "Engineered the match infrastructure on Unity Netcode and Unity Relay: matchmaking, state synchronization and disconnect handling.",
+          "Created a bilingual 10,000+ word database (1–8 letters) with a weighted word-selection algorithm; integrated AdMob ads."
         ],
         "tr": [
           "Gerçek zamanlı çevrimiçi çok oyunculu bir kelime oyununu tek başıma tasarlayıp geliştirdim ve Google Play'de yayımladım.",
           "Unity Netcode ve Unity Relay ile eşleştirme, durum senkronizasyonu ve bağlantı kopması yönetimini kapsayan maç altyapısını kurdum.",
-          "1–8 harfli, 10.000+ kelimelik iki dilli veritabanı ve ağırlıklı kelime seçim algoritması geliştirdim; AdMob'u entegre ettim."
+          "1–8 harfli, 10.000+ kelimelik iki dilli veritabanı ve ağırlıklı kelime seçim algoritması oluşturdum; AdMob'u entegre ettim."
         ]
       },
       "link": "play.google.com/store/apps/details?id=com.harunylc.crosswordbattle"
@@ -351,11 +351,11 @@
       "bullets": {
         "en": [
           "Programmed the core memory-object interaction mechanics behind a non-linear point-and-click puzzle system.",
-          "Led the mobile port: resolved touch input conflicts and reached a stable 60 FPS on mid-range Android devices."
+          "Owned the mobile port: resolved touch input conflicts and reached a stable 60 FPS on mid-range Android devices."
         ],
         "tr": [
-          "Doğrusal olmayan point-and-click bulmaca sisteminin temelindeki bellek-nesne etkileşim mekaniklerini kodladım.",
-          "Oyunun mobil portunu yönettim: dokunmatik girdi çakışmalarını çözdüm ve orta segment Android cihazlarda sabit 60 FPS elde ettim."
+          "Doğrusal olmayan point-and-click bulmaca sisteminin temelindeki bellek-nesne etkileşim mekaniklerini programladım.",
+          "Oyunun mobil portunu üstlendim: dokunmatik girdi çakışmalarını çözdüm ve orta segment Android cihazlarda sabit 60 FPS elde ettim."
         ]
       },
       "link": "furkanbalci.itch.io/blattodea"

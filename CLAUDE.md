@@ -57,7 +57,13 @@ Tek sayfaya sığdırmak için önce metni kısalt; 2 sayfa kabul edilecekse `ma
 2026-12'de eski iki sütunlu tasarımın PDF metni çıkarılarak kontrol edildi ve bozuk çıktı:
 özet isimden önce geliyor, sol/sağ sütunlar karışıyor, `letter-spacing`'li başlıklar
 "C O R E S K I L L S" diye harf harf çıkıyordu. Yeni şablonda:
-- Tek sütun; float/grid/tablo yok. Tarih aynı satırda flex ile sağda (DOM sırası doğru).
+- Tek sütun; float/grid/tablo yok.
+- Tarih/durum başlığın İÇİNDE, aynı metin satırında: `Rol | Kurum | Ağu 2026 – Devam`.
+  Sağa yaslı ayrı kutu (flex space-between) KULLANMA: 2026-12'de 5 çıkarıcıyla test edildi,
+  pypdf/pdfium doğru okurken pdfminer ve pdftotext tarihleri başlıktan koparıp başka
+  girdinin altına düşürüyordu ("Google Play · Early Access" yanlış projede görünüyordu).
+- Test: pypdf, pypdfium2, pdfminer.six, pdftotext (ham + -layout) — hepsinde başlık+tarih
+  aynı satırda olmalı. Tek çıkarıcıyla test yetmez.
 - Başlıklarda letter-spacing yok; standart bölüm adları (Summary, Skills, Work Experience…).
 - Çip/ikon yok; beceriler "Kategori: a, b, c" düz metin satırları.
 - Linkler görünür metin (linkedin.com/in/…, github.com/…), sadece "LinkedIn" etiketi değil.
@@ -118,8 +124,10 @@ yayımlanmış oyun" iddiaları kaldırıldı çünkü içerik kuralı gereği k
 
 ## İçerik kuralları
 
-- Ünvan **Game Developer**, ama tüm içerik mobile bakar (özet, proje sırası, beceri sırası).
-  Hedef rol: Unity Mobile Game Developer.
+- Ünvan **Game Developer**; tüm başvurular bu ünvanla (2026-12 kararı). İçerik genel oyun
+  geliştirmeye bakar: oynanış programlama + çevrimiçi çok oyunculu + mobil & PC. (Eskiden
+  sadece mobil odaklıydı; Carry On Together Steam'e çıkınca genişletildi.)
+- Stajlar (UDO, HiFive, Locpick) 1'er aylıktı ve bitti: geçmiş zaman, "Devam" yok.
 - **"Shipped/published" sadece gerçekten yayındaysa yazılır.** Kapalı test "yayınlandı"
   değildir; store aşamalarını dürüst yazmak daha güçlü okunuyor.
 - SDK'lar CV'ye ancak **canlı bir build'de çalışıyorsa** yazılır. Teorik bilgi yazılmaz —

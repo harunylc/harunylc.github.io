@@ -88,12 +88,6 @@ p.summary { text-align: left; }
 /* deneyim / proje girdileri */
 .entry { margin-bottom: 1.4mm; break-inside: avoid; }
 .entry:last-child { margin-bottom: 0; }
-.entry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4mm;
-}
 h3 {
   font-size: 10pt;
   font-weight: 700;
@@ -101,10 +95,13 @@ h3 {
 }
 h3 .org { font-weight: 700; color: var(--accent); }
 h3 .role { font-weight: 400; color: var(--muted); }
+/* Tarih/durum basligin ICINDE, ayni metin satirinda. Saga yasli ayri kutu
+   (flex space-between) pdfminer/pdftotext'te basliktan kopup baska girdinin
+   altina dusuyordu (2026-12 testi). */
 .date {
   font-size: 9pt;
+  font-weight: 400;
   color: var(--muted);
-  white-space: nowrap;
 }
 .meta {
   font-size: 8.8pt;
@@ -131,7 +128,7 @@ li::marker { color: var(--accent); }
 
 <header>
   <h1>Ahmet Harun Yalçındağ</h1>
-  <p class="headline">Game Developer <span class="sep">|</span> Unity &amp; C# | Mobile Games | Online Multiplayer</p>
+  <p class="headline">Game Developer <span class="sep">|</span> Unity &amp; C# | Gameplay Programming | Online Multiplayer | Mobile &amp; PC</p>
   <p class="contact">
     Istanbul, Türkiye | <a href="tel:+905468058289">+90 546 805 82 89</a> | <a href="mailto:hrn.ylc.7007@gmail.com">hrn.ylc.7007@gmail.com</a> | <a href="https://www.linkedin.com/in/ahmet-harun-yal%C3%A7%C4%B1nda%C4%9F-5b822b1b5/">linkedin.com/in/ahmet-harun-yalçındağ-5b822b1b5</a><br>
     <a href="https://github.com/harunylc">github.com/harunylc</a> | <a href="https://harunylc.github.io">harunylc.github.io</a> | <a href="https://dazaiwon.itch.io">dazaiwon.itch.io</a>
@@ -141,7 +138,7 @@ li::marker { color: var(--accent); }
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Unity/C# Game Developer and Digital Game Design graduate focused on mobile and online multiplayer games, with three released titles and one in early access. Solo-built CrosswordBattle, a real-time multiplayer word game on Google Play, and led development of Carry On Together, a physics-based online co-op game on Steam (published by Red Axe Games). Currently a Game Developer Intern at UDO; built the core mechanics and level editor of a mobile game. Strong in gameplay programming, Unity Netcode/Relay, physics and mobile optimization.</p>
+  <p class="summary">Unity/C# Game Developer and Digital Game Design graduate specializing in gameplay programming, online multiplayer and mobile, with three released titles and one in early access. Solo-built CrosswordBattle, a real-time multiplayer word game on Google Play, and led development of Carry On Together, a physics-based online co-op game on Steam (published by Red Axe Games). Completed game development internships at UDO and HiFive Games, including the core mechanics and level editor of a mobile game. Strong in Unity Netcode/Relay, game physics and performance optimization.</p>
 </section>
 
 <section class="skills">
@@ -155,7 +152,7 @@ li::marker { color: var(--accent); }
   
   <p><b>Game Design:</b> Mechanic Design, Level Design, Game Design Documents (GDD), Playtesting</p>
   
-  <p><b>Tools:</b> Git, GitHub, Blender, Adobe Photoshop, Adobe Illustrator</p>
+  <p><b>Tools:</b> Git (Version Control), GitHub, Blender, Adobe Photoshop, Adobe Illustrator</p>
   
   <p><b>Languages:</b> Turkish (Native), English (B2, Professional Working Proficiency)</p>
 </section>
@@ -164,27 +161,18 @@ li::marker { color: var(--accent); }
   <h2>Work Experience</h2>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>Game Developer Intern | <span class="org">UDO</span></h3>
-      <span class="date">Aug 2026 – Present</span>
-    </div>
-    <ul><li>Developed an unreleased mobile game in Unity/C# as part of UDO&#39;s in-house team.</li><li>Programmed the game&#39;s core mechanics and built its level editor tool.</li></ul>
+    <h3>Game Developer Intern | <span class="org">UDO</span> <span class="date">| Aug 2026 – Sep 2026</span></h3>
+    <ul><li>Developed an unreleased mobile game in Unity/C# with UDO&#39;s in-house team.</li><li>Implemented the game&#39;s core mechanics and its level editor tool.</li></ul>
   </div>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>Game Developer Intern | <span class="org">HiFive Games</span></h3>
-      <span class="date">Jul 2026 – Aug 2026</span>
-    </div>
-    <ul><li>Built a prototype of an unannounced PC title: implemented core gameplay systems and iterated on mechanics in a short cycle.</li></ul>
+    <h3>Game Developer Intern | <span class="org">HiFive Games</span> <span class="date">| Jul 2026 – Aug 2026</span></h3>
+    <ul><li>Prototyped an unannounced PC title, coding its core gameplay systems and iterating on mechanics in a short cycle.</li></ul>
   </div>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>Localization Intern (English to Turkish) | <span class="org">Locpick</span></h3>
-      <span class="date">Aug 2026 – Present</span>
-    </div>
-    <ul><li>Localize mobile game ad creatives and in-game text from English to Turkish.</li></ul>
+    <h3>Localization Intern (English to Turkish) | <span class="org">Locpick</span> <span class="date">| Aug 2026 – Sep 2026</span></h3>
+    <ul><li>Localized mobile game ad creatives and in-game text from English to Turkish.</li></ul>
   </div>
   
 </section>
@@ -193,37 +181,25 @@ li::marker { color: var(--accent); }
   <h2>Projects</h2>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>CrosswordBattle | <span class="role">Solo Developer</span></h3>
-      <span class="date">Google Play · Released</span>
-    </div>
+    <h3>CrosswordBattle | <span class="role">Solo Developer</span> <span class="date">| Google Play · Released</span></h3>
     <p class="meta">Tech: Unity, C#, Unity Netcode, Unity Relay, AdMob, Android | <a href="https://play.google.com/store/apps/details?id=com.harunylc.crosswordbattle">play.google.com/store/apps/details?id=com.harunylc.crosswordbattle</a></p>
-    <ul><li>Designed, developed and published a real-time online multiplayer word game on Google Play as the sole developer.</li><li>Built the match infrastructure on Unity Netcode and Unity Relay: matchmaking, state synchronization and disconnect handling.</li><li>Built a bilingual 10,000+ word database (1–8 letters) with a weighted word-selection algorithm; integrated AdMob ads.</li></ul>
+    <ul><li>Designed and published a real-time online multiplayer word game on Google Play as the sole developer.</li><li>Engineered the match infrastructure on Unity Netcode and Unity Relay: matchmaking, state synchronization and disconnect handling.</li><li>Created a bilingual 10,000+ word database (1–8 letters) with a weighted word-selection algorithm; integrated AdMob ads.</li></ul>
   </div>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>Carry On Together | <span class="role">Lead Developer · Butiq Games</span></h3>
-      <span class="date">Steam · Released (Nov 2026)</span>
-    </div>
+    <h3>Carry On Together | <span class="role">Lead Developer · Butiq Games</span> <span class="date">| Steam · Released (Nov 2026)</span></h3>
     <p class="meta">Tech: Unity, C#, Unity Netcode, Rigidbody Physics, Steam | <a href="https://store.steampowered.com/app/4776500/Carry_On_Together">store.steampowered.com/app/4776500/Carry_On_Together</a></p>
     <ul><li>Led development of a physics-based online co-op game for up to 4 players, published on Steam by Red Axe Games.</li><li>Built a custom Rigidbody character movement system with procedural arm animation and ragdoll control, synced over Unity Netcode.</li></ul>
   </div>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>Blattodea | <span class="role">Gameplay &amp; Mobile Developer · 4-Person Team</span></h3>
-      <span class="date">Google Play · Early Access</span>
-    </div>
+    <h3>Blattodea | <span class="role">Gameplay &amp; Mobile Developer · 4-Person Team</span> <span class="date">| Google Play · Early Access</span></h3>
     <p class="meta">Tech: Unity, C#, Android, Mobile Optimization | <a href="https://furkanbalci.itch.io/blattodea">furkanbalci.itch.io/blattodea</a></p>
-    <ul><li>Programmed the core memory-object interaction mechanics behind a non-linear point-and-click puzzle system.</li><li>Led the mobile port: resolved touch input conflicts and reached a stable 60 FPS on mid-range Android devices.</li></ul>
+    <ul><li>Programmed the core memory-object interaction mechanics behind a non-linear point-and-click puzzle system.</li><li>Owned the mobile port: resolved touch input conflicts and reached a stable 60 FPS on mid-range Android devices.</li></ul>
   </div>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>LazCar GP | <span class="role">Gameplay Developer · Team Project</span></h3>
-      <span class="date">Google Play · Released</span>
-    </div>
+    <h3>LazCar GP | <span class="role">Gameplay Developer · Team Project</span> <span class="date">| Google Play · Released</span></h3>
     <p class="meta">Tech: Unity, C#, Vehicle Physics, Android | <a href="https://play.google.com/store/apps/details?id=com.butiqgames.lazcargp">play.google.com/store/apps/details?id=com.butiqgames.lazcargp</a></p>
     <ul><li>Arcade kart racer with three tracks, AI opponents and power-ups, released on Google Play.</li><li>Tuned vehicle physics, drift and collision response to deliver a kart-racer game feel on touch controls.</li></ul>
   </div>
@@ -235,10 +211,7 @@ li::marker { color: var(--accent); }
   <h2>Education</h2>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>Bachelor&#39;s Degree in Digital Game Design | <span class="org">Istanbul Topkapı University</span></h3>
-      <span class="date">2022 – 2026</span>
-    </div>
+    <h3>Bachelor&#39;s Degree in Digital Game Design | <span class="org">Istanbul Topkapı University</span> <span class="date">| 2022 – 2026</span></h3>
   </div>
   
 </section>
@@ -247,10 +220,7 @@ li::marker { color: var(--accent); }
   <h2>Leadership &amp; Activities</h2>
   
   <div class="entry">
-    <div class="entry-head">
-      <h3>President, Board Game Club | <span class="org">Istanbul Topkapı University</span></h3>
-      <span class="date">2022 – 2025</span>
-    </div>
+    <h3>President, Board Game Club | <span class="org">Istanbul Topkapı University</span> <span class="date">| 2022 – 2025</span></h3>
     <ul><li>Ran weekly sessions for 30+ members and facilitated structured playtesting of 50+ games.</li></ul>
   </div>
   
