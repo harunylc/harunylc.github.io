@@ -18,11 +18,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-# WeasyPrint, GTK3 DLL'lerini bu değişkenle bulur (bkz. CLAUDE.md)
-$gtkBin = 'C:\Program Files\GTK3-Runtime Win64\bin'
-if (-not $env:WEASYPRINT_DLL_DIRECTORIES -and (Test-Path $gtkBin)) {
-  $env:WEASYPRINT_DLL_DIRECTORIES = $gtkBin
-}
+# PDF'i Chrome/Edge headless uretir (GTK/WeasyPrint gerekmez, bkz. CLAUDE.md)
 
 # python bul — WindowsApps'teki store stub'ı gerçek kurulum değildir, atla
 $python = (Get-Command python -ErrorAction SilentlyContinue).Source
@@ -38,7 +34,7 @@ $buildArgs = @((Join-Path $repo 'src\build.py'))
 if ($NoPdf) { $buildArgs += '--no-pdf' }
 & $python @buildArgs
 if ($LASTEXITCODE -ne 0) {
-  Write-Host 'Build basarisiz (tasma uyarisina bak) - commit yapilmadi.'
+  Write-Host 'Build basarisiz (sayfa siniri uyarisina bak) - commit yapilmadi.'
   exit 1
 }
 

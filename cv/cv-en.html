@@ -1,455 +1,263 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
-<title>Ahmet Harun Yalçındağ - CV</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Lora:wght@600;700&amp;display=swap" rel="stylesheet">
+<title>Ahmet Harun Yalçındağ - Game Developer CV</title>
+<meta name="author" content="Ahmet Harun Yalçındağ">
 <style>
 /* ============================================================
-   OTOMATIK URETILDI - BU DOSYAYI ELLE DUZENLEME.
-   Kaynak: src/cv.json  ->  python src/build.py
+   OTOMATIK URETILDI - cv/cv-*.html DOSYALARINI ELLE DUZENLEME.
+   Kaynak: src/cv.json + src/cv-template.html -> python src/build.py
+
+   ATS kurallari (bunlari bozma):
+   - TEK SUTUN. Sutun/float/tablo yok: ATS okuma sirasini bozar.
+   - Basliklarda letter-spacing YOK: PDF'ten "C O R E S K I L L S"
+     diye harf harf cikariliyordu, ATS basligi tanimiyordu.
+   - Ikon, cip, gorsel yok; her bilgi duz metin.
+   - Standart bolum adlari (Summary, Skills, Work Experience...).
+   - Linkler gorunur metin olarak yazilir (sadece "LinkedIn" degil).
+   - Sistem fontu (Calibri/Arial): gomulu ve dogru Unicode eslemeli.
    ============================================================ */
 
-/* ============================================================
-   CV SOURCE FILE - edit the text below, then re-export to PDF.
-   Export: open in Chrome > Ctrl/Cmd+P > Save as PDF
-           Paper A4 | Margins: None | Background graphics: ON
-   ============================================================ */
-
-@page { size: A4; margin: 0; }
+@page { size: A4; margin: 8.5mm 12mm 7mm; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --band:    #3730A3;
-  --indigo:  #6366F1;
-  --deep:    #1E1B4B;
-  --ink:     #1F2937;
-  --muted:   #6B7280;
-  --chip-bg: #EEF2FF;
-  --chip-tx: #3730A3;
-  --line:    #E5E7EB;
-  --green:   #F0FDF4;
-  --green-tx:#166534;
-  --amber:   #FFF7ED;
-  --amber-tx:#9A3412;
+  --accent: #3730A3;
+  --ink:    #111827;
+  --body:   #1F2937;
+  --muted:  #4B5563;
+  --line:   #C7D2FE;
 }
 
 html, body {
-  font-family: 'Carlito', 'Calibri', sans-serif;
-  color: var(--ink);
-  background: #fff;
-  font-size: 8pt;
-  line-height: 1.45;
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  color: var(--body);
+  font-size: 9.3pt;
+  line-height: 1.27;
   -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  /* fi/fl ligaturleri kapali: PDF'te U+FB01 olarak cikip ATS'de "proficiency" eslesmesini bozuyordu */
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
 }
 
-/* ---------- HEADER BAND ---------- */
-.band {
-  background: var(--band);
-  color: #fff;
-  padding: 9.5mm 12mm 8.5mm;
-  overflow: hidden;
-}
-.band .name-block { float: left; }
-.band .contact { float: right; }
+a { color: inherit; text-decoration: none; }
 
-.name {
-  font-family: 'Poppins', sans-serif;
+/* ---------- HEADER ---------- */
+header { margin-bottom: 1.6mm; }
+h1 {
+  font-size: 20pt;
   font-weight: 700;
-  font-size: 25pt;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.1;
 }
-
-.role {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 500;
-  font-size: 7.4pt;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: #C7D2FE;
-  margin-top: 3.5mm;
+.headline {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 0.6mm;
 }
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 2mm;
-  margin-top: 4mm;
-  padding: 1.4mm 3.4mm;
-  background: rgba(255,255,255,0.14);
-  border: 0.4pt solid rgba(255,255,255,0.30);
-  border-radius: 20pt;
-  font-size: 7.2pt;
-  color: #EEF2FF;
-}
-.pill .dot {
-  width: 4.5pt; height: 4.5pt;
-  border-radius: 50%;
-  background: #4ADE80;
-  flex-shrink: 0;
-}
-
-.contact {
-  text-align: right;
-  font-size: 7.6pt;
-  line-height: 1.75;
-  color: #E0E7FF;
-  padding-top: 1.5mm;
-  white-space: nowrap;
-}
-.contact a { color: #E0E7FF; text-decoration: none; }
-.contact .strong { color: #fff; font-weight: 600; }
-.contact .social { margin-top: 0.8mm; }
-.contact .social a {
-  display: inline-block;
-  margin-left: 1.6mm;
-  padding: 0.6mm 2.2mm;
-  border: 0.4pt solid rgba(255,255,255,0.35);
-  border-radius: 3pt;
-  font-size: 6.8pt;
-}
-.contact .loc { margin-top: 1.6mm; color: #C7D2FE; font-size: 7.2pt; }
-
-/* ---------- SUMMARY ---------- */
-.summary {
-  padding: 4.6mm 12mm 4mm;
-  font-size: 8.2pt;
-  line-height: 1.55;
-  color: #374151;
-  border-bottom: 0.5pt solid var(--line);
-}
-
-/* ---------- TWO COLUMN BODY ---------- */
-.body {
-  padding: 5mm 12mm 7mm;
-  overflow: hidden;
-}
-.aside { float: left; width: 30%; }
-.main  { float: right; width: 65.5%; }
-
-h2.sec {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: 7.6pt;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--band);
-  padding-bottom: 1.4mm;
-  border-bottom: 1pt solid var(--band);
-  margin-bottom: 3.2mm;
-}
-h2.sec + .subsec { margin-top: 0; }
-
-h3.sub {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 500;
-  font-size: 6.6pt;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.headline .sep { color: var(--muted); font-weight: 400; }
+.contact, .avail {
+  font-size: 9pt;
   color: var(--muted);
-  margin-bottom: 1.6mm;
+  margin-top: 1mm;
+}
+.contact a { color: var(--body); }
+.avail { margin-top: 0.4mm; }
+
+/* ---------- SECTIONS ---------- */
+section { margin-top: 1.8mm; }
+h2 {
+  font-size: 10.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 0.8pt solid var(--line);
+  padding-bottom: 0.4mm;
+  margin-bottom: 1.1mm;
 }
 
-.aside .block { margin-bottom: 4.6mm; }
-.subsec { margin-bottom: 2.7mm; }
+p.summary { text-align: left; }
 
-/* chips */
-.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
-.chip {
-  background: var(--chip-bg);
-  color: var(--chip-tx);
-  font-size: 6.9pt;
-  padding: 0.8mm 2.2mm;
-  border-radius: 2.5pt;
+/* skills: "Kategori: a, b, c" satirlari */
+.skills p { margin-bottom: 0.5mm; }
+.skills b { color: var(--ink); }
+
+/* deneyim / proje girdileri */
+.entry { margin-bottom: 1.4mm; break-inside: avoid; }
+.entry:last-child { margin-bottom: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+h3 {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--ink);
+}
+h3 .org { font-weight: 700; color: var(--accent); }
+h3 .role { font-weight: 400; color: var(--muted); }
+.date {
+  font-size: 9pt;
+  color: var(--muted);
   white-space: nowrap;
 }
-.chip.g { background: var(--green); color: var(--green-tx); }
-.chip.a { background: var(--amber); color: var(--amber-tx); }
-
-/* education / languages / events */
-.item { margin-bottom: 2.4mm; }
-.item .t { font-weight: 700; font-size: 8pt; color: var(--deep); }
-.item .w { font-size: 7.6pt; color: #4B5563; }
-.item .d { font-size: 7.2pt; color: var(--muted); }
-
-.lang { display: flex; justify-content: space-between; font-size: 7.8pt; margin-bottom: 1.2mm; }
-.lang span:last-child { color: var(--muted); }
-
-.evt { position: relative; padding-left: 3.2mm; font-size: 7.5pt; margin-bottom: 1.5mm; line-height: 1.4; }
-.evt::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 1.35mm;
-  width: 1.4mm; height: 1.4mm;
-  border-radius: 50%;
-  background: var(--indigo);
+.meta {
+  font-size: 8.8pt;
+  color: var(--muted);
+  margin-top: 0.2mm;
 }
+.meta a { color: var(--accent); }
 
-/* ---------- PROJECTS ---------- */
-.proj { padding-bottom: 2.8mm; margin-bottom: 2.8mm; border-bottom: 0.5pt solid var(--line); }
-.proj:last-child { border-bottom: none; }
-
-.proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-.proj-title {
-  font-family: 'Lora', serif;
-  font-weight: 700;
-  font-size: 11.5pt;
-  color: var(--deep);
-  line-height: 1.15;
+ul {
+  margin: 0.6mm 0 0 4.2mm;
+  padding: 0;
 }
-.proj-role { font-size: 7.3pt; color: var(--muted); text-align: right; white-space: nowrap; }
+li { margin-bottom: 0.1mm; padding-left: 0.6mm; }
+li::marker { color: var(--accent); }
 
-.proj .chips { margin: 1.8mm 0 1.8mm; }
-.proj p { font-size: 7.9pt; line-height: 1.5; color: #374151; }
-.proj .link { display: inline-block; margin-top: 1.4mm; font-size: 7.2pt; color: var(--indigo); text-decoration: underline; text-underline-offset: 1.2pt; }
+.other { margin-top: 1.4mm; }
+.other b { color: var(--ink); }
 
-/* ---------- EXPERIENCE ---------- */
-.exp { margin-top: 1mm; }
-.exp-head { display: flex; justify-content: space-between; align-items: baseline; }
-.exp-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 9pt; color: var(--deep); }
-.exp-date { font-size: 7.3pt; color: var(--muted); }
-.exp-where { font-size: 7.6pt; color: var(--indigo); margin: 0.4mm 0 1.6mm; }
-.exp p { font-size: 7.9pt; line-height: 1.5; color: #374151; }
-
-.main .block { margin-bottom: 4.6mm; }
-.main .block:last-child { margin-bottom: 0; }
-
-/* --- deneyim blogu --- */
-.exp { margin-bottom: 2.3mm; }
-.exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
-.exp-role { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 8.6pt; color: var(--deep); }
-.exp-org { font-weight: 600; color: var(--indigo); }
-.exp-date { font-size: 7.2pt; color: var(--muted); white-space: nowrap; }
-.exp p { margin-top: 0.8mm; }
-.exp-tag { display: inline-block; margin-left: 1.6mm; padding: 0.2mm 1.6mm; background: var(--chip-bg); color: var(--chip-tx); border-radius: 2pt; font-size: 6.6pt; font-weight: 600; }
-.status { display: inline-block; padding: 0.3mm 1.8mm; border-radius: 2pt; font-size: 6.8pt; font-weight: 600; background: var(--green); color: var(--green-tx); margin-left: 1.6mm; }
-.status.pending { background: var(--amber); color: var(--amber-tx); }
-.other { margin-top: 1.2mm; font-size: 7.4pt; color: var(--muted); line-height: 1.5; }
-.other b { color: var(--deep); font-family: 'Poppins', sans-serif; font-size: 7.6pt; }
-/* --- tek sayfaya sigdirma (build tarafindan ayarlanir) --- */
-.band { padding: 6mm 12mm 5.5mm; }
-.name { font-size: 23pt; line-height: 1.04; }
-.role { margin-top: 2.6mm; font-size: 7pt; }
-.pill { margin-top: 3mm; font-size: 6.9pt; }
-.contact { font-size: 7.3pt; line-height: 1.62; }
-.aside .block { margin-bottom: 3.4mm; }
-html, body { font-size: 8.1pt; }
-.subsec { margin-bottom: 1.9mm; }
-.item { margin-bottom: 1.4mm; }
-h2.sec { margin-bottom: 2.6mm; padding-bottom: 1.2mm; }
-.summary { padding: 3.8mm 12mm 3.4mm; font-size: 8.1pt; line-height: 1.5; }
-.body { padding: 3.2mm 12mm 5mm; }
-.block { margin-bottom: 3.4mm; }
-.subsec { margin-bottom: 1.6mm; }
-.proj { margin-bottom: 2.3mm; }
-.proj p, .exp p { font-size: 8.0pt; line-height: 1.48; margin-top: 0.9mm; }
-.aside { width: 31%; }
-.main { width: 64.5%; }
-.proj p { margin-top: 0.9mm; }
-
-.evt { line-height: 1.42; }
+.plain p { margin-bottom: 0.5mm; }
+.plain b { color: var(--ink); }
 </style>
 </head>
 <body>
 
-<header class="band">
-  <div class="name-block">
-    <div class="name">Ahmet Harun<br>Yalçındağ</div>
-    <div class="role">Game Developer</div>
-    <div class="pill"><span class="dot"></span>Open to full-time roles · Istanbul / Hybrid / Remote</div>
-  </div>
-  <div class="contact">
-    <div class="strong"><a href="tel:+905468058289">+90 546 805 82 89</a></div>
-    <div><a href="mailto:hrn.ylc.7007@gmail.com">hrn.ylc.7007@gmail.com</a></div>
-    <div><a href="https://harunylc.github.io">harunylc.github.io</a></div>
-    <div><a href="https://dazaiwon.itch.io">dazaiwon.itch.io</a></div>
-    <div class="social">
-      <a href="https://www.linkedin.com/in/ahmet-harun-yal%C3%A7%C4%B1nda%C4%9F-5b822b1b5/">LinkedIn</a>
-      <a href="https://github.com/harunylc">GitHub</a>
-    </div>
-    <div class="loc">Istanbul, Türkiye</div>
-  </div>
+<header>
+  <h1>Ahmet Harun Yalçındağ</h1>
+  <p class="headline">Game Developer <span class="sep">|</span> Unity &amp; C# | Mobile Games | Online Multiplayer</p>
+  <p class="contact">
+    Istanbul, Türkiye | <a href="tel:+905468058289">+90 546 805 82 89</a> | <a href="mailto:hrn.ylc.7007@gmail.com">hrn.ylc.7007@gmail.com</a> | <a href="https://www.linkedin.com/in/ahmet-harun-yal%C3%A7%C4%B1nda%C4%9F-5b822b1b5/">linkedin.com/in/ahmet-harun-yalçındağ-5b822b1b5</a><br>
+    <a href="https://github.com/harunylc">github.com/harunylc</a> | <a href="https://harunylc.github.io">harunylc.github.io</a> | <a href="https://dazaiwon.itch.io">dazaiwon.itch.io</a>
+  </p>
+  <p class="avail">Open to full-time roles: Istanbul (on-site / hybrid) or remote</p>
 </header>
 
-<p class="summary">Digital Game Design graduate focused on mobile development in Unity/C#. Currently a Mobile Game Developer intern at UDO. Published a solo-built online multiplayer word game on Google Play, with two more titles in closed testing and a Steam-ready PC title. Hands-on with Unity Netcode + Relay, mobile performance optimization and AdMob.</p>
+<section>
+  <h2>Summary</h2>
+  <p class="summary">Unity/C# Game Developer and Digital Game Design graduate focused on mobile and online multiplayer games, with three released titles and one in early access. Solo-built CrosswordBattle, a real-time multiplayer word game on Google Play, and led development of Carry On Together, a physics-based online co-op game on Steam (published by Red Axe Games). Currently a Game Developer Intern at UDO; built the core mechanics and level editor of a mobile game. Strong in gameplay programming, Unity Netcode/Relay, physics and mobile optimization.</p>
+</section>
 
-<div class="body">
+<section class="skills">
+  <h2>Skills</h2>
+  
+  <p><b>Engines &amp; Languages:</b> Unity, C#, Unreal Engine, Java</p>
+  
+  <p><b>Mobile:</b> Android, Google Play Console, AdMob, Mobile Performance Optimization, Touch Controls</p>
+  
+  <p><b>Gameplay &amp; Systems:</b> Gameplay Programming, Online Multiplayer (Unity Netcode, Unity Relay), Matchmaking, State Synchronization, Game Physics (Rigidbody, Ragdoll), Procedural Animation, Rapid Prototyping, Level Editor Development</p>
+  
+  <p><b>Game Design:</b> Mechanic Design, Level Design, Game Design Documents (GDD), Playtesting</p>
+  
+  <p><b>Tools:</b> Git, GitHub, Blender, Adobe Photoshop, Adobe Illustrator</p>
+  
+  <p><b>Languages:</b> Turkish (Native), English (B2, Professional Working Proficiency)</p>
+</section>
 
-  <aside class="aside">
-
-    <div class="block">
-      <h2 class="sec">Core Skills</h2>
-      
-      <div class="subsec">
-        <h3 class="sub">Mobile</h3>
-        <div class="chips">
-          <span class="chip">Unity Mobile</span><span class="chip">Play Console</span><span class="chip">Optimization</span><span class="chip">AdMob</span>
-        </div>
-      </div>
-      
-      <div class="subsec">
-        <h3 class="sub">Gameplay &amp; Systems</h3>
-        <div class="chips">
-          <span class="chip">Gameplay Prog.</span><span class="chip">Multiplayer</span><span class="chip">Physics</span><span class="chip">Prototyping</span>
-        </div>
-      </div>
-      
-      <div class="subsec">
-        <h3 class="sub">Engine &amp; Code</h3>
-        <div class="chips">
-          <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Netcode + Relay</span><span class="chip">Unreal</span><span class="chip">Java</span>
-        </div>
-      </div>
-      
-      <div class="subsec">
-        <h3 class="sub">Art &amp; Tools</h3>
-        <div class="chips">
-          <span class="chip">Blender</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span>
-        </div>
-      </div>
-      
-      <div class="subsec">
-        <h3 class="sub">Design Thinking</h3>
-        <div class="chips">
-          <span class="chip">Mechanic Design</span><span class="chip">GDD Writing</span><span class="chip">Level Design</span><span class="chip">Playtesting</span>
-        </div>
-      </div>
-      
+<section>
+  <h2>Work Experience</h2>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Game Developer Intern | <span class="org">UDO</span></h3>
+      <span class="date">Aug 2026 – Present</span>
     </div>
-
-    <div class="block">
-      <h2 class="sec">Education</h2>
-      
-      <div class="item">
-        <div class="t">Digital Game Design</div>
-        <div class="w">Istanbul Topkapı University</div>
-        <div class="d">2022 – 2026</div>
-      </div>
-      
-      <div class="item">
-        <div class="t">High School Diploma</div>
-        <div class="w">Karaman TOBB Fen Lisesi</div>
-        <div class="d">2018 – 2022</div>
-      </div>
-      
+    <ul><li>Developed an unreleased mobile game in Unity/C# as part of UDO&#39;s in-house team.</li><li>Programmed the game&#39;s core mechanics and built its level editor tool.</li></ul>
+  </div>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Game Developer Intern | <span class="org">HiFive Games</span></h3>
+      <span class="date">Jul 2026 – Aug 2026</span>
     </div>
-
-    <div class="block">
-      <h2 class="sec">Languages</h2>
-      
-      <div class="lang"><span>Turkish</span><span>Native</span></div>
-      
-      <div class="lang"><span>English</span><span>B2 - Professional Working</span></div>
-      
+    <ul><li>Built a prototype of an unannounced PC title: implemented core gameplay systems and iterated on mechanics in a short cycle.</li></ul>
+  </div>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Localization Intern (English to Turkish) | <span class="org">Locpick</span></h3>
+      <span class="date">Aug 2026 – Present</span>
     </div>
+    <ul><li>Localize mobile game ad creatives and in-game text from English to Turkish.</li></ul>
+  </div>
+  
+</section>
 
-    <div class="block">
-      <h2 class="sec">Events &amp; Industry</h2>
-      <div class="evt">ITU Save The Jam · ITU Ruin The Jam - game jams (Unity)</div><div class="evt">Mobidictum Career In Games · ZoneTalks 3.0 · GameZone Talks · OGEM Talks</div>
+<section>
+  <h2>Projects</h2>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>CrosswordBattle | <span class="role">Solo Developer</span></h3>
+      <span class="date">Google Play · Released</span>
     </div>
-
-  </aside>
-
-  <main class="main">
-
-    <div class="block">
-      <h2 class="sec">Experience</h2>
-      
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-role">Game Developer Intern &middot; <span class="exp-org">UDO</span><span class="exp-tag">Mobile</span></div>
-          <div class="exp-date">Aug 2026 – Present</div>
-        </div>
-        <p>Mobile game development in Unity/C# with the in-house team.</p>
-      </div>
-      
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-role">Game Developer Intern &middot; <span class="exp-org">HiFive Games</span><span class="exp-tag">PC</span></div>
-          <div class="exp-date">Jul – Aug 2026</div>
-        </div>
-        <p>Prototyped an unannounced PC title - implemented gameplay systems and iterated on core mechanics in a short prototyping cycle.</p>
-      </div>
-      
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-role">Localization Intern &middot; <span class="exp-org">Locpick</span><span class="exp-tag">EN ↔ TR</span></div>
-          <div class="exp-date">Aug 2026 – Present</div>
-        </div>
-        <p>Localization of mobile game ad creatives and in-game content, EN to TR.</p>
-      </div>
-      
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-role">Board Game Club - President &middot; <span class="exp-org">Istanbul Topkapı University</span></div>
-          <div class="exp-date">2022 – 2025</div>
-        </div>
-        <p>Ran weekly sessions for 30+ members and facilitated structured playtesting of 50+ titles.</p>
-      </div>
-      
+    <p class="meta">Tech: Unity, C#, Unity Netcode, Unity Relay, AdMob, Android | <a href="https://play.google.com/store/apps/details?id=com.harunylc.crosswordbattle">play.google.com/store/apps/details?id=com.harunylc.crosswordbattle</a></p>
+    <ul><li>Designed, developed and published a real-time online multiplayer word game on Google Play as the sole developer.</li><li>Built the match infrastructure on Unity Netcode and Unity Relay: matchmaking, state synchronization and disconnect handling.</li><li>Built a bilingual 10,000+ word database (1–8 letters) with a weighted word-selection algorithm; integrated AdMob ads.</li></ul>
+  </div>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Carry On Together | <span class="role">Lead Developer · Butiq Games</span></h3>
+      <span class="date">Steam · Released (Nov 2026)</span>
     </div>
-
-    <div class="block">
-      <h2 class="sec">Projects</h2>
-      
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">CrosswordBattle</div>
-          <div class="proj-role">Solo Developer</div>
-        </div>
-        <div class="chips">
-          <span class="chip ">Unity</span><span class="chip g">Online Multiplayer</span><span class="chip a">Word Puzzle · Solo</span>
-          <span class="status">Google Play · Released</span>
-        </div>
-        <p>Solo-built real-time online multiplayer word game, published on Google Play. Match infrastructure on Unity Netcode + Relay covering matchmaking, state synchronization and disconnect handling. Bilingual 10,000+ word database (1-8 letters) driven by a weighted selection algorithm. AdMob integrated.</p>
-        <a class="link" href="https://play.google.com/store/apps/details?id=com.harunylc.crosswordbattle">play.google.com/store/apps/details?id=com.harunylc.crosswordbattle</a>
-      </div>
-      
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">Carry On Together</div>
-          <div class="proj-role">Lead Developer · team project</div>
-        </div>
-        <div class="chips">
-          <span class="chip ">Unity</span><span class="chip g">PC / Steam</span><span class="chip a">Physics · Party</span>
-          <span class="status pending">Steam · Launch Ready</span>
-        </div>
-        <p>Physics-based co-op party game. Custom rigidbody movement system with procedural arm animation and ragdoll character control, synchronized over Unity Netcode. Store page complete, launch pending.</p>
-        
-      </div>
-      
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">Blattodea</div>
-          <div class="proj-role">Gameplay &amp; Mobile Developer · 4-person team</div>
-        </div>
-        <div class="chips">
-          <span class="chip ">Unity</span><span class="chip g">PC + Mobile</span><span class="chip a">Point &amp; Click · Puzzle</span>
-          <span class="status pending">Google Play · Closed Testing</span>
-        </div>
-        <p>Programmed the core memory-object interaction mechanics behind a non-linear puzzle system. Led the mobile port - resolved touch input conflicts and hit stable 60fps on mid-range Android.</p>
-        <a class="link" href="https://furkanbalci.itch.io/blattodea">furkanbalci.itch.io/blattodea</a>
-      </div>
-      
-      <div class="proj">
-        <div class="proj-head">
-          <div class="proj-title">LazCar</div>
-          <div class="proj-role">Gameplay Developer · team project</div>
-        </div>
-        <div class="chips">
-          <span class="chip ">Unity</span><span class="chip g">Mobile</span><span class="chip a">Arcade Racing</span>
-          <span class="status pending">Google Play · Closed Testing</span>
-        </div>
-        <p>Mobile arcade racing - tuned vehicle physics, drift and collision response for a kart-racer game feel on touch controls.</p>
-        
-      </div>
-      
-
-      <div class="other"><b>Other Work:</b> After the Last Breath - environmental narrative system, PC (itch.io) · BubbleBlitz DM - concept to APK in 7 days, solo (itch.io) · hypercasual mobile prototypes · custom level editor tooling</div>
+    <p class="meta">Tech: Unity, C#, Unity Netcode, Rigidbody Physics, Steam | <a href="https://store.steampowered.com/app/4776500/Carry_On_Together">store.steampowered.com/app/4776500/Carry_On_Together</a></p>
+    <ul><li>Led development of a physics-based online co-op game for up to 4 players, published on Steam by Red Axe Games.</li><li>Built a custom Rigidbody character movement system with procedural arm animation and ragdoll control, synced over Unity Netcode.</li></ul>
+  </div>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Blattodea | <span class="role">Gameplay &amp; Mobile Developer · 4-Person Team</span></h3>
+      <span class="date">Google Play · Early Access</span>
     </div>
+    <p class="meta">Tech: Unity, C#, Android, Mobile Optimization | <a href="https://furkanbalci.itch.io/blattodea">furkanbalci.itch.io/blattodea</a></p>
+    <ul><li>Programmed the core memory-object interaction mechanics behind a non-linear point-and-click puzzle system.</li><li>Led the mobile port: resolved touch input conflicts and reached a stable 60 FPS on mid-range Android devices.</li></ul>
+  </div>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>LazCar GP | <span class="role">Gameplay Developer · Team Project</span></h3>
+      <span class="date">Google Play · Released</span>
+    </div>
+    <p class="meta">Tech: Unity, C#, Vehicle Physics, Android | <a href="https://play.google.com/store/apps/details?id=com.butiqgames.lazcargp">play.google.com/store/apps/details?id=com.butiqgames.lazcargp</a></p>
+    <ul><li>Arcade kart racer with three tracks, AI opponents and power-ups, released on Google Play.</li><li>Tuned vehicle physics, drift and collision response to deliver a kart-racer game feel on touch controls.</li></ul>
+  </div>
+  
+  <p class="other"><b>Other Projects:</b> After the Last Breath (PC, narrative system) | BubbleBlitz DM (Android, solo, 7 days) | hyper-casual prototypes</p>
+</section>
 
-  </main>
-</div>
+<section>
+  <h2>Education</h2>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Bachelor&#39;s Degree in Digital Game Design | <span class="org">Istanbul Topkapı University</span></h3>
+      <span class="date">2022 – 2026</span>
+    </div>
+  </div>
+  
+</section>
+
+<section>
+  <h2>Leadership &amp; Activities</h2>
+  
+  <div class="entry">
+    <div class="entry-head">
+      <h3>President, Board Game Club | <span class="org">Istanbul Topkapı University</span></h3>
+      <span class="date">2022 – 2025</span>
+    </div>
+    <ul><li>Ran weekly sessions for 30+ members and facilitated structured playtesting of 50+ games.</li></ul>
+  </div>
+  
+  <div class="plain" style="margin-top:1mm">
+    <p><b>Game Jams &amp; Events:</b> ITU Save The Jam, ITU Ruin The Jam | Mobidictum Career In Games, ZoneTalks 3.0, GameZone Talks, OGEM Talks</p>
+  </div>
+</section>
+
 
 </body></html>

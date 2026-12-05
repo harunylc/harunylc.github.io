@@ -6,17 +6,20 @@ GitHub Pages kişisel site + CV.
 
 - `index.html` — sitenin tamamı (tek dosya, inline CSS/JS). Kökte başka HTML olmayacak.
 - `src/cv.json` — **TEK GERÇEK KAYNAK.** Tüm CV metni, EN + TR, burada.
-- `src/cv-template.html` — CV tasarımı (print CSS + Jinja2).
+- `src/cv-template.html` — CV tasarımı (print CSS + Jinja2). **Tek sütun, ATS uyumlu** (2026-12).
 - `src/build.py` — üretici.
 - `cv/cv-*.html`, `cv/cv-*.pdf` — **üretilen dosyalar, elle düzenlenmez.**
 
 ## CV güncelleme akışı
 
 ```bash
-pip install jinja2 weasyprint
+pip install jinja2            # (+ pypdf, sayfa sayımı için; yoksa yedek sayım kullanılır)
 python src/build.py          # HTML + PDF + site + sürüm
 python src/build.py --no-pdf # hızlı önizleme
 ```
+
+PDF'i **Chrome/Edge headless** (`--print-to-pdf`) üretir; makinede zaten var.
+Bulunamazsa `CV_BROWSER=<chrome.exe yolu>` ayarla.
 
 Metin sadece `src/cv.json`'da değişir. Eskiden `cv/cv-en.html` ve `cv/cv-tr.html`
 ayrı ayrı elle düzenleniyordu; TR ve EN sürekli birbirinden ayrışıyordu.
@@ -25,13 +28,10 @@ ayrı ayrı elle düzenleniyordu; TR ve EN sürekli birbirinden ayrışıyordu.
 sonra commit + push eder. Eski "İndirilenler'den HTML kopyala + Chrome'la elle PDF al"
 akışı 2026-08'de kaldırıldı; elle kopyalanan cv/*.html bir sonraki build'de ezilirdi.
 
-Windows notları (2026-08 kurulumu):
-- `python` PATH'te değil; gerçek kurulum `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`
-  (PATH'teki `python` Windows Store stub'ı, "Python bulunamadı" der).
-- WeasyPrint GTK3 ister: `tschoonj.GTKForWindows` (winget) kuruldu ve kullanıcı düzeyinde
-  `WEASYPRINT_DLL_DIRECTORIES=C:\Program Files\GTK3-Runtime Win64\bin` ayarlandı.
-  apply-cv.ps1 bu değişken yoksa kendisi ayarlar. GtkD.GtkPlusRuntime KULLANMA —
-  Pango'su eski, `pango_context_set_round_glyph_positions` sembolü yok.
+Windows notları:
+- PATH'teki `python` Windows Store sürümü olabilir; `pip install --user jinja2` yeterli.
+- 2026-12'de WeasyPrint + GTK3 bağımlılığı kaldırıldı (kurulumu kırılgandı, yeni makinede
+  yoktu). PDF artık Chrome/Edge ile üretiliyor.
 
 ## Neden bu yapı (2026-08 kararı)
 
@@ -44,26 +44,26 @@ Kayma teorik değildi, ölçüldü:
 
 Kök sebep: 4 kopya vardı, "doğru" olan yoktu. Artık `cv.json` doğru olan.
 
-## ⚠️ Sessiz kırpılma tuzağı
+## Sayfa sınırı (eski "sessiz kırpılma" sorunu çözüldü)
 
-CV tasarımında `.body { overflow: hidden }` var. İçerik A4'ü aşarsa ikinci sayfaya
-**geçmez, uyarısız silinir.** PDF yine "1 sayfa" görünür, fark etmek imkânsızdır.
-Kurulum sırasında Etkinlikler bölümü ve Other Work satırı bu şekilde kayboldu.
+Eski iki sütunlu tasarımda `.body { overflow: hidden }` vardı; A4'ü aşan içerik
+uyarısız siliniyordu. 2026-12 tek sütunlu tasarımda `overflow:hidden` yok: içerik
+taşarsa **gerçekten 2. sayfaya geçer**. `build.py` üretilen PDF'in sayfa sayısını
+sayar; `cv.json`'daki `max_pages` (şu an 1) aşılırsa uyarır ve exit 1 verir.
+Tek sayfaya sığdırmak için önce metni kısalt; 2 sayfa kabul edilecekse `max_pages: 2`.
 
-`build.py` her çalıştığında en alttaki metnin konumunu ölçer:
+## ATS kuralları (cv-template.html)
 
-```
-(265mm / 292mm, 27mm bos)
-```
-
-Sınır aşılırsa uyarır ve exit 1 verir.
-
-Korumanın ilk sürümü A4 sayfada ölçüm yapıyordu ve **delikti**: kırpılma layout
-aşamasında olduğu için taşan metin kutuları hiç üretilmiyor, en derin metin 12 projede
-bile 283mm'de doyuyordu — uyarı asla tetiklenmiyordu. 2026-08'de düzeltildi: ölçüm artık
-ayrı bir geçişte, 1000mm'lik sayfa + `overflow:visible` ile yapılıyor (üretilen PDF'e bu
-stiller yazılmaz). Gerçek taşmayla doğrulandı: ilk proje kopyalanıp 5 projeye çıkınca
-296mm ölçülüp uyarı veriyor; mevcut içerik 265mm (EN) / 269mm (TR) ile geçiyor.
+2026-12'de eski iki sütunlu tasarımın PDF metni çıkarılarak kontrol edildi ve bozuk çıktı:
+özet isimden önce geliyor, sol/sağ sütunlar karışıyor, `letter-spacing`'li başlıklar
+"C O R E S K I L L S" diye harf harf çıkıyordu. Yeni şablonda:
+- Tek sütun; float/grid/tablo yok. Tarih aynı satırda flex ile sağda (DOM sırası doğru).
+- Başlıklarda letter-spacing yok; standart bölüm adları (Summary, Skills, Work Experience…).
+- Çip/ikon yok; beceriler "Kategori: a, b, c" düz metin satırları.
+- Linkler görünür metin (linkedin.com/in/…, github.com/…), sadece "LinkedIn" etiketi değil.
+- `fi`/`fl` ligatürleri kapalı: Calibri'de "Proﬁciency" (U+FB01) çıkıp anahtar kelime
+  eşleşmesini bozuyordu.
+- Kontrol: `pypdf` ile `extract_text()` alıp okuma sırasına bak.
 
 ## index.html enjeksiyonu
 
@@ -71,8 +71,13 @@ stiller yazılmaz). Gerçek taşmayla doğrulandı: ilk proje kopyalanıp 5 proj
 
 ```html
 <!-- BUILD:projects -->   ... <!-- /BUILD:projects -->
-<!-- BUILD:experience --> ... <!-- /BUILD:experience -->
+<!-- BUILD:experience --> ... <!-- /BUILD:experience -->   (experience + leadership)
+<!-- BUILD:skills -->     ... <!-- /BUILD:skills -->       (skills + languages, 2026-12)
 ```
+
+Proje/deneyim açıklamaları `bullets: {en: [...], tr: [...]}` listeleridir; sitede `<ul>`,
+CV'de madde işareti olarak çıkar. Linki olmayan proje kartı `<div>` olur (eskiden
+`href="#projects" target="_blank"` ile aynı sayfayı yeni sekmede açıyordu).
 
 İşaretçiler 2026-08'de yerleştirildi ve enjeksiyon çalışıyor: projeler
 `.projects-list` içinde, deneyim `.exp-list` içinde. Üretilen markup'ın istediği
@@ -81,7 +86,7 @@ Eski elle yazılmış proje kartları ve tekil `exp-card` bloğu üretilen içer
 değiştirildi (içerikleri cv.json'da yaşıyor). İşaretçi yoksa build uyarı verip
 atlar, siteye zarar vermez.
 
-⚠️ **Sadece Projeler ve Deneyim otomatik senkronlanır.** Hero, About, Skills,
+⚠️ **Projeler, Deneyim ve Beceriler otomatik senkronlanır.** Hero, About,
 Etkinlikler ve `<meta>`/OG açıklamaları elle yazılmıştır — cv.json'da özet, beceri
 veya oyun durumu değişince bu bölümleri elle güncelle. 2026-08'de bu bölümler
 cv.json'la hizalandı (mobil odak, kapalı test durumu, UDO stajı); "shipped/3
@@ -96,10 +101,18 @@ yayımlanmış oyun" iddiaları kaldırıldı çünkü içerik kuralı gereği k
 - [x] WeasyPrint GTK3 sorunu — GTK3 runtime kuruldu, lokal build çalışıyor (2026-08)
 - [x] Sitenin elle yazılan bölümlerini (hero/about/skills/meta) cv.json'la uyumla (2026-08)
 - [x] CrosswordBattle yayınlandı → `released` + Play linki + özet/hero/meta güncellendi (2026-08)
-- [ ] Blattodea ve LazCar çıkınca `cv.json` → `status`: `closed_testing` → `released`,
-      Carry On Together Steam'e çıkınca `steam_ready` → store linkli yayın durumu **+ sitenin
-      elle yazılan bölümlerindeki "kapalı test / yayına hazır" ifadelerini de güncelle**
+- [x] Carry On Together Steam'de çıktı (27 Kasım 2026, app 4776500, geliştirici Butiq Games,
+      yayıncı Red Axe Games) → `steam_released` + store linki + özet/hero/meta (2026-12)
+- [x] LazCar GP Google Play'de yayında → `released` (2026-12). Store adı "LazCar GP"
+      (com.butiqgames.lazcargp, ButikGames hesabı).
+- [x] Blattodea Google Play'de **Erken Erişim** → `early_access` (2026-12). Erken erişim
+      "yayında" sayılmaz: özet/site "3 yayında + 1 erken erişim" der.
+- [ ] Blattodea tam sürüme geçince → `released` + özet/hero/meta/istatistikte sayıyı 4 yap
+- [ ] Blattodea'nın Google Play linkini ekle — erken erişim web aramasında çıkmıyor; telefonda
+      Paylaş → Bağlantıyı kopyala ile alınabilir. Şimdilik itch.io linki duruyor
 - [ ] CrosswordBattle'a Firebase + GameAnalytics; **canlıda çalıştıktan sonra** CV'ye ekle
+- [x] Tek sütunlu ATS sürümü — ayrı kopya yerine ana tasarım ATS uyumlu yapıldı (2026-12)
+- [x] UDO: yayımlanmamış mobil oyunun temel mekanikleri + seviye editörü eklendi (2026-12)
 - [ ] ⚠️ **ACİL: Kelime veritabanının kaynağını/lisansını kontrol et** — oyun artık
       ticari olarak yayında (2026-08), bu kontrol "yayın öncesi" yapılacaktı
 
@@ -111,14 +124,18 @@ yayımlanmış oyun" iddiaları kaldırıldı çünkü içerik kuralı gereği k
   değildir; store aşamalarını dürüst yazmak daha güçlü okunuyor.
 - SDK'lar CV'ye ancak **canlı bir build'de çalışıyorsa** yazılır. Teorik bilgi yazılmaz —
   mülakatta detay sorulur.
-- Tasarım becerileri (Mechanic Design, GDD, Level Design) "Design Thinking" başlığı altında,
-  developer bantlarının altında durur. Amaç tasarımcı görünmek değil, sistemlerin neden
+- Tasarım becerileri (Mechanic Design, GDD, Level Design) "Game Design" başlığı altında,
+  developer satırlarının altında durur. Amaç tasarımcı görünmek değil, sistemlerin neden
   öyle kurulduğunu açıklayabilmek.
 - Proje sırası teknik ağırlığa göre: CrosswordBattle (solo online multiplayer) → Carry On
   Together (fizik + Netcode) → Blattodea (mobil opt.) → LazCar. Zayıf projeler `other_work`
   satırında tek satır.
-- Sığdırma için sol kolon çip etiketleri kısa tutulur; uzun etiketler dar kolonda satır
-  başına tek düşüp ~45mm boşa yer harcıyor.
+- Maddeler eylem fiiliyle başlar (Built, Led, Programmed / geliştirdim, kurdum, yönettim),
+  mümkünse sayı içerir (10.000+ kelime, 60 FPS, 50+ oyun).
+- Beceri adları kısaltılmaz ("Gameplay Prog." değil "Gameplay Programming"): ATS tam
+  kelimeyi arar. TR'de terimin İngilizcesi parantezde kalır (ör. "Eşleştirme (Matchmaking)").
+- Kulüp başkanlığı "Work Experience"ta değil "Leadership & Activities"te; lise, üniversite
+  mezunu olduğu için CV'den çıkarıldı (2026-12).
 
 ## Sürüm / cache
 
@@ -128,5 +145,4 @@ PDF içeriği değiştiğinde artır, yoksa tarayıcı cache'inden eski PDF iner
 ## Genel kurallar
 
 - Dosya kopyası oluşturma. Aynı içeriğin iki yerde durması geçmişte karışıklık yarattı.
-- CV tasarımı iki sütunlu; ATS okuma sırasını bozabiliyor. Portal başvuruları için
-  aynı `cv.json`'dan tek sütunlu bir ATS sürümü üretilebilir (henüz yapılmadı).
+- CV tasarımı tek sütun ve ATS uyumlu tutulur; iki sütuna geri dönme (bkz. ATS kuralları).
